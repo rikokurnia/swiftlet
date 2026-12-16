@@ -9,3 +9,9 @@ next-env.d.ts
 
 .vercel/
 /public/Swiftlet.zip
+/bridge/signer
+/bridge/token
+/bridge/vault
+*.db*
+*.pem
+*.key
