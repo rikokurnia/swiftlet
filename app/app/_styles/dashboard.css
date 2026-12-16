@@ -1621,8 +1621,15 @@
   color: #88a9d2;
 }
 
-.sw-composer-input:focus {
+/* The surrounding pill already highlights focus for the entire input. */
+.swiftlet-dash .sw-composer-input:focus {
   outline: none;
+}
+
+@media (forced-colors: active) {
+  .sw-composer:focus-within {
+    outline: 2px solid Highlight;
+  }
 }
 
 .sw-composer-send {
