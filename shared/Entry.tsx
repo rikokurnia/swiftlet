@@ -1,5 +1,6 @@
 "use client";
 
+import { Facade } from "./Facade";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 export type Mode = "demo" | "personal";
@@ -14,7 +15,7 @@ function Choice({select}:{select:Select}){
   return <div className="sl-choice">
     <div className="sl-scene">
       <Wordmark/>
-      <img className="sl-pavilion" alt="" src="/Swiftlet/onboarding/pavilion.webp"/>
+      <div className="sl-pavilion"><img alt="" src="/Swiftlet/onboarding/pavilion.webp"/><Facade/></div>
       <svg viewBox="0 0 600 120" aria-hidden="true" preserveAspectRatio="none">
         {Array.from({length:14},(_,i)=><path key={i} d={`M-10 ${20+i*4} C100 105 147 ${115-i*6} 300 63 S450 ${i*7} 610 ${87-i*4}`}/>)}
       </svg>
