@@ -24,7 +24,7 @@ async function requestJson<T>(
   path: string,
   options: { method?: string; body?: unknown; timeoutMs?: number } = {}
 ): Promise<T> {
-  const { method = options.body !== undefined ? "POST" : "GET", body, timeoutMs = 30_000 } = options;
+  const { method = options.body !== undefined ? "POST" : "GET", body, timeoutMs = 100_000 } = options;
 
   let response: Response;
   try {
@@ -34,7 +34,7 @@ async function requestJson<T>(
       cache: "no-store",
       redirect: "error",
       signal: AbortSignal.timeout(timeoutMs),
-      headers: body !== undefined ? { "Content-Type": "application/json" } : {},
+      headers: { "X-Swiftlet-Session": localStorage.swiftletSession ||= crypto.randomUUID(), ...(body !== undefined ? { "Content-Type": "application/json" } : {}) },
       body: body !== undefined ? JSON.stringify(body) : undefined,
     });
   } catch (error) {
@@ -259,8 +259,8 @@ export async function executeReviewAction(
     return {
       kind: "refund",
       status: typeof raw.status === "string" ? raw.status : "REFUNDED",
-      summary: `Refunded ${target.amount_ckb} CKB to your Fiber channel in 0 seconds.`,
-      latencyLabel: "0s refund · 0 fee",
+      summary: `Refunded ${target.amount_ckb} CKB to your Fiber channel after Fiber confirmation.`,
+      latencyLabel: String(raw.refund_ms) + " ms refund",
       payment_hash:
         typeof raw.payment_hash === "string" ? raw.payment_hash : undefined,
       refunded_claim_id: id,
@@ -306,7 +306,7 @@ export async function executeReviewAction(
         claims.length > 1
           ? `Locked ${review.totalFormatted} CKB across ${claims.length} async claim links.`
           : `Locked ${review.totalFormatted} CKB via Fiber Hold Invoice. Share the link below.`,
-      latencyLabel: "~60ms hold lock",
+      latencyLabel: "Fiber hold received",
       payment_hash: claims[0]?.payment_hash,
       claims,
     };
@@ -360,7 +360,7 @@ export async function executeReviewAction(
       review.items.length > 1
         ? `Sent ${review.totalFormatted} CKB to ${review.items.length} recipients.`
         : `Sent ${review.totalFormatted} CKB to ${review.items[0].recipient_label}.`,
-    latencyLabel: hasL1 ? "Fiber → CKB L1 settled" : "Settled via Fiber ~60ms",
+    latencyLabel: hasL1 ? "Fiber → CKB L1 settled" : "Settled via Fiber",
     payment_hash:
       typeof raw.payment_hash === "string"
         ? raw.payment_hash
