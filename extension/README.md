@@ -1,15 +1,15 @@
 # Swiftlet for Chrome
 
-The Manifest V3 companion runs as a 400 × 600 popup and a responsive side panel. The archive contains the same files as the unpacked build. Both use locally bundled Next.js pages, Plus Jakarta Sans and the shared Swiftlet artwork.
+The Manifest V3 companion includes a 400 × 600 popup, a responsive side panel and a wallet connection service worker. The public ZIP and unpacked build use the same resources.
 
-## Build and verification
+## Integration
 
-The root lockfile supplies the runtime and build dependencies. Inside the extension package, `npm run build` creates the static export and assembles the unpacked extension. `npm test` exercises review validation and exact CKB arithmetic. `npm run visual` requires playwright-core on the Node module search path and installed Google Chrome. It generates screenshots in the working directory and intercepts requests with isolated fixtures. It checks the packaged HTML under the extension content security policy. It does not install the extension, open Chrome's native side panel or settle funds.
+The production API origin is https://swiftlet.vercel.app. An optional build-time NEXT_PUBLIC_SWIFTLET_ORIGIN sets the API origin, host permissions, wallet handoff and CSP together. Allowed development origins must also pass the API's CORS allowlist.
 
-## API assumptions
+The popup and panel share contacts, transfers, settings and a browser session. Pinning passes the current messages, draft and outstanding review through extension storage. The panel consumes the handoff within 15 seconds. Settings can launch a CCC wallet picker in a web tab. The extension accepts only an address tied to its pending, short-lived pairing nonce from the configured origin.
 
-The extension uses the hosted Swiftlet session with credentialed requests to the PRD origin. Connect wallet requests wallet status. Settings links to the hosted wallet for sign-in. A missing session or API leaves balances unavailable. Signing, invoicing and settlement remain server responsibilities.
+A payment proposal needs explicit confirmation. Session-scoped review identifiers protect against repeated submissions. After an interrupted request, Links and Activity show the server's recorded status.
 
-Chat sends the prompt, session ID and recent message history. A confirmation card contains one item or an items array. A claim link requires a future expiry. Refunds require one claim ID. Direct items require a destination. The extension validates the review again on confirmation and never retries a money-moving request automatically. Server-side validation, session authorization and duplicate protection are still required.
+## Live verification
 
-Only the active view holds the conversation in memory. Pinning transfers the current draft, messages and review through local storage. The panel consumes the handoff within 15 seconds. The onboarding flag, balance visibility and chat session ID persist across opens.
+The Chrome integration test uses a temporary profile, installs the unpacked extension, saves a contact, creates a 1 CKB hold in the popup, refunds it in the panel, checks Activity, removes the contact and opens CCC. It requires SWIFTLET_LIVE_TEST set to pudge because it moves real testnet funds. The separate receipt verifier is read-only.
