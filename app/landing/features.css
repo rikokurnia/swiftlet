@@ -1,6 +1,6 @@
 .swiftlet {
-  #features h2 { font-size: 4.36cqw }
-  .methods { margin: 1.5cqw 3.4cqw 0 }
+  #features h2 { font-size: clamp(30px,3.5cqw,40px) }
+  .methods { margin: 2.1cqw 3.4cqw 0 }
   .methods svg {
     width: 65%; position: absolute; left: 17.5%; top: 36%; height: 27%;
     fill: none; stroke: #48ffff; stroke-width: 2;
@@ -23,7 +23,7 @@
     transition: opacity .2s;
   }
   .method:hover::after { opacity: 0 }
-  .method h3 { font-size: 2.53cqw; font-weight: 735; letter-spacing: -.01em }
+  .method h3 { font-size: clamp(17px,1.85cqw,21px); font-weight: 735; letter-spacing: -.01em }
 }
 @keyframes transmit { to { stroke-dashoffset: -700 } }
 
