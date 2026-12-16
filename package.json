@@ -1,6 +1,7 @@
 {
   "name": "swiftlet",
   "private": true,
+  "overrides": {"ethers":{"ws":"8.23.3"}},
   "scripts": {
     "stage:extension": "node -e \"require('node:fs').copyFileSync('extension/Swiftlet.zip', 'public/Swiftlet.zip')\"",
     "predev": "npm run stage:extension",
