@@ -1,6 +1,8 @@
 .sl-desk {width:min(100%,960px);align-self:start;margin:auto}
 .sl-bar,.sl-links,.sl-form form {display:flex;align-items:center;justify-content:space-between;gap:10px}
 .sl-bar {margin-bottom:26px}
+.sl-bar .sl-action {font-size:14px}
+.sl-view {border-radius:24px;padding:10px 12px;background:#0c365b;border:1px solid #29618c}
 .sl-menu {position:relative;z-index:3}
 .sl-bar {position:relative}
 .sl-bar:has(.sl-menu[open]) {justify-content:flex-start}

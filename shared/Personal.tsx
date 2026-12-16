@@ -68,6 +68,7 @@ export function Personal({address,connect,disconnect,demo,prepare,error,origin="
    finally{guard.current=false;wait(false)}
  }
  function reset(){
+   document.querySelector<HTMLDetailsElement>(".sl-menu")?.removeAttribute("open");
    setBalance(undefined);
    localStorage.removeItem("swiftlet.watch");view("");enter("");report("");tell("");
    if(address)disconnect();
@@ -103,11 +104,13 @@ export function Personal({address,connect,disconnect,demo,prepare,error,origin="
  return <main className={`sl-shell sl-personal ${extension?"sl-extension":""} ${panel?"panel":""}`}>
    <div className="sl-desk">
     <div className="sl-bar"><Wordmark/>
-     <details className="sl-menu"><summary>{account?short(account):"Personal wallet"} ▾</summary>
+     {!account?<button className="sl-action" onClick={connect}>Connect wallet</button>:
+     <details className="sl-menu"><summary>{short(account)} ▾</summary>
+       {account&&<button onClick={()=>navigator.clipboard.writeText(account).then(()=>tell("Address copied."),()=>tell("Select the address to copy it."))}>Copy address</button>}
        {account&&<a href={explorer+"/address/"+account} target="_blank" rel="noreferrer">View on Explorer ↗</a>}
        {account&&<button disabled={busy} onClick={reset}>{address?"Disconnect wallet":"Remove address"}</button>}
        <button disabled={busy} onClick={demo}>Switch to Demo Vault</button>
-     </details>
+     </details>}
     </div>
     <div className="sl-columns">
      <section>
@@ -131,9 +134,9 @@ export function Personal({address,connect,disconnect,demo,prepare,error,origin="
        {!address?<><h1>{watch?"Viewing an address":"Use your wallet"}</h1>
          <p>{extension?"Pair your wallet in a Swiftlet tab. Signing always happens on the web.":"Connect a Pudge wallet to review and sign an on-chain transfer."}</p>
          {initialDraft&&<p>Connect the wallet for {short(initialDraft.from)} to continue reviewing the extension draft.</p>}
-         <button className="sl-action" onClick={connect}>Connect wallet</button>
-         <label>Or view a public address<input placeholder="ckt1…" value={input} onChange={e=>enter(e.target.value.trim())}/></label>
-         <button onClick={()=>{if(!looksLikePudge(input))return tell("Enter a testnet address starting with ckt1.");setBalance(undefined);view(input);tell("");refresh(n=>n+1)}}>View balance only →</button>
+         {watch&&<button className="sl-action" onClick={connect}>Connect wallet</button>}
+         <label>{watch?"View another address":"Or view a public address"}<input placeholder="ckt1…" value={input} onChange={e=>enter(e.target.value.trim())}/></label>
+         <button className="sl-view" onClick={()=>{if(!looksLikePudge(input))return tell("Enter a testnet address starting with ckt1.");setBalance(undefined);view(input);tell("");refresh(n=>n+1)}}>View balance only →</button>
        </>:mismatch?<p>This draft belongs to {short(initialDraft!.from)}. Disconnect and select the same wallet you paired in Chrome.</p>
        :receipt?<><h1>Transfer submitted</h1><a href={explorer+"/transaction/"+receipt} target="_blank" rel="noreferrer">Track in Explorer ↗</a>
          <button disabled={busy} onClick={()=>{show("");destination("");change("");tell("")}}>New transfer</button></>
