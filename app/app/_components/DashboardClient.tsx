@@ -66,7 +66,7 @@ function summarizePromptForProcessing(prompt: string): string {
   return "Analyzing payment intent in any language";
 }
 
-export function DashboardClient() {
+export function DashboardClient({switchMode}:{switchMode:()=>void}) {
   const [activeTab, setActiveTab] = useState<DashboardTab>("Chat");
   const [wallet, setWallet] = useState<WalletStatus | null>(null);
   const [walletState, setWalletState] = useState<"loading" | "online" | "offline">("loading");
@@ -560,10 +560,10 @@ export function DashboardClient() {
   return (
     <div className="swiftlet-dash" data-calm-motion={prefs.calmMotion}>
       <TopBar
+        switchMode={()=>processingState.active?notify("Finish the current request before switching."):switchMode()}
         wallet={wallet}
         walletState={walletState}
         onRefresh={() => void refreshWallet()}
-        onCopyAddress={(addr) => void handleCopy(addr, "CKB address copied")}
         onOpenContacts={() => {
           setContactsOpen(true);
           void refreshContacts();

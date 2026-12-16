@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import "./_styles/dashboard.css";
+import "@fontsource-variable/plus-jakarta-sans";
+import "../../shared/entry.css";
+import "../../shared/personal.css";
 
 export const metadata: Metadata = {
   title: "Swiftlet | AI Fiber Wallet Dashboard",

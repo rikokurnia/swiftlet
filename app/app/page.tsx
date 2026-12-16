@@ -1,5 +1,5 @@
-import { DashboardClient } from "./_components/DashboardClient";
+import { Workspace } from "./_components/Workspace";
 
 export default function SwiftletDashboardPage() {
-  return <DashboardClient />;
+  return <Workspace />;
 }

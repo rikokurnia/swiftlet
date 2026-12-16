@@ -1,17 +1,14 @@
 "use client";
 
 import Image from "next/image";
-import WalletButton from "../../WalletButton";
+
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { explorerAddressUrl, shortAddress } from "../_lib/api";
+
 import type { WalletStatus } from "../_lib/types";
 import {
-  CheckIcon,
   ChevronDownIcon,
   ContactsIcon,
-  CopyIcon,
-  ExternalArrowIcon,
   MenuIcon,
   RefreshIcon,
   SettingsIcon,
@@ -23,7 +20,7 @@ interface TopBarProps {
   wallet: WalletStatus | null;
   walletState: "loading" | "online" | "offline";
   onRefresh: () => void;
-  onCopyAddress: (addr: string) => void;
+  switchMode: () => void;
   onOpenContacts: () => void;
   onOpenSettings: () => void;
   onOpenLeftDrawer: () => void;
@@ -34,17 +31,15 @@ export function TopBar({
   wallet,
   walletState,
   onRefresh,
-  onCopyAddress,
+  switchMode,
   onOpenContacts,
   onOpenSettings,
   onOpenLeftDrawer,
   onOpenRightDrawer,
 }: TopBarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [copied, setCopied] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
 
-  const address = wallet?.address || wallet?.ckb_address;
   const networkName = wallet?.network || "Pudge Testnet";
 
   useEffect(() => {
@@ -65,12 +60,6 @@ export function TopBar({
     };
   }, [menuOpen]);
 
-  function handleCopy() {
-    if (!address) return;
-    onCopyAddress(address);
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 1800);
-  }
 
   return (
     <header className="sw-topbar">
@@ -98,7 +87,7 @@ export function TopBar({
       </div>
 
       <div className="sw-topbar-right">
-        <WalletButton/>
+
         <button
           type="button"
           className="sw-network-pill"
@@ -132,7 +121,7 @@ export function TopBar({
           >
             <span className="sw-account-orb" aria-hidden="true" />
             <span className="sw-tabular">
-              {address ? shortAddress(address) : "Wallet"}
+              Demo Vault
             </span>
             <ChevronDownIcon
               size={15}
@@ -147,42 +136,13 @@ export function TopBar({
             <div className="sw-popover" role="menu">
               <div className="sw-popover-header">
                 <div className="sw-popover-label">
-                  {address ? "Active CKB Account" : "Wallet Status"}
+                  Shared testnet funds
                 </div>
-                <div className="sw-popover-addr sw-tabular">
-                  {address
-                    ? address
-                    : walletState === "loading"
-                      ? "Connecting to Swiftlet node…"
-                      : "No wallet session detected yet."}
-                </div>
+                <div className="sw-popover-addr">Fiber demo · 1,000 CKB rolling daily limit across all users</div>
               </div>
-
-              {address && (
-                <>
-                  <button
-                    type="button"
-                    role="menuitem"
-                    className="sw-popover-item"
-                    onClick={handleCopy}
-                  >
-                    {copied ? <CheckIcon size={15} /> : <CopyIcon size={15} />}
-                    <span>{copied ? "Address copied" : "Copy CKB address"}</span>
-                  </button>
-                  <a
-                    role="menuitem"
-                    href={explorerAddressUrl(address)}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="sw-popover-item"
-                    onClick={() => setMenuOpen(false)}
-                  >
-                    <ExternalArrowIcon size={15} />
-                    <span>View on Pudge Explorer</span>
-                  </a>
-                </>
-              )}
-
+              <button type="button" role="menuitem" className="sw-popover-item" onClick={switchMode}>
+                <WalletIcon size={15}/>Switch to personal wallet
+              </button>
               <button
                 type="button"
                 role="menuitem"
