@@ -1,0 +1,33 @@
+/* Match the welcome screen to the space between the toolbar and composer. */
+@media (min-width: 821px) {
+  .swiftlet-dash {
+    .sw-stream:has(.sw-welcome) {
+      mask-image: none;
+      padding-block: 8px 12px;
+    }
+    .sw-welcome { padding-block: 4px }
+    .sw-welcome-title { font-size: clamp(26px, 2.2vw, 32px); line-height: 1.25 }
+    .sw-welcome-wave { height: clamp(50px, 32vh - 163px, 104px) }
+    .sw-welcome-sub { margin-block: 10px clamp(14px, 4vh - 12px, 24px) }
+    .sw-quick-card {
+      padding: clamp(10px, 4vh - 17px, 18px) 8px;
+      gap: clamp(5px, 2vh - 8px, 10px);
+      border-radius: 18px;
+    }
+    .sw-quick-art {
+      width: clamp(50px, 8vh, 68px);
+      height: auto;
+      aspect-ratio: 1;
+    }
+    .sw-prompt-chips { margin-top: clamp(12px, 3vh - 8px, 20px) }
+  }
+}
+
+@media (min-width: 821px) and (max-height: 660px) {
+  .swiftlet-dash {
+    .sw-welcome-wave { height: 34px }
+    .sw-welcome-sub { max-width: 560px; line-height: 1.45 }
+    .sw-rail-wave { height: 38px }
+    .sw-rail-block + .sw-rail-block { margin-top: 12px }
+  }
+}
