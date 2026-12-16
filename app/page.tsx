@@ -1,0 +1,21 @@
+import type { Metadata } from "next";
+import "./landing/base.css";
+import { Navigation } from "./landing/navigation";
+
+export const metadata: Metadata = {
+  title: "Swiftlet | Send CKB with AI",
+  description: "Pay Fiber invoices, send CKB to contacts, or share claim links in any language. Review every payment before you send.",
+  icons: { icon: "/Swiftlet/brand/swiftlet.svg" },
+};
+
+export default function Home() {
+  return (
+    <div className="swiftlet" id="top">
+      <div className="frame">
+        <Navigation />
+        <main>
+        </main>
+      </div>
+    </div>
+  );
+}

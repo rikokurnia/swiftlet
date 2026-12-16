@@ -1,0 +1,19 @@
+.swiftlet {
+  header { padding: 1.35cqw 2.8cqw 1.35cqw 4.3cqw }
+  .brand { font-size: 2.87cqw; gap: .47em }
+  .brand img { width: 1em }
+  nav { gap: 4.4cqw; font-size: 1.94cqw }
+  :is(nav,footer) a { transition: color .2s }
+  :is(nav,footer) a:hover { color: var(--aqua) }
+  header .pill { font-size: 1.64cqw; width: 15.9cqw; height: 3.6cqw }
+}
+
+@media (max-width: 700px) {
+  .swiftlet {
+    header { padding: 5cqw 6cqw 0; flex-wrap: wrap }
+    .brand { font-size: 5.6cqw }
+    header .pill { font-size: max(14px,3.5cqw); width: 35cqw; height: max(40px,9cqw) }
+    nav { order: 1; justify-content: space-around; width: 100%; margin-top: 3cqw; font-size: max(15px,3.65cqw) }
+    nav a { padding: 13px 0 }
+  }
+}
