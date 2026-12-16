@@ -1,0 +1,143 @@
+.sl-claim {
+  --cyan: #07f2fb;
+  --muted: #aac5e2;
+  --line: #74b9fa3d;
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #001329;
+  color: #f8fbff;
+  font: 550 15px/1.5 "Plus Jakarta Sans Variable", sans-serif;
+  color-scheme: dark;
+  padding-inline: clamp(14px, 4vw, 52px);
+}
+.claim-ocean {
+  z-index: -1;
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 68% 65% at 50% 0, #0358c27a, transparent),
+    radial-gradient(ellipse 52% 67% at -8% 58%, #00418cac, transparent),
+    radial-gradient(ellipse 50% 65% at 109% 40%, #004a9da6, transparent),
+    linear-gradient(178deg,#001e41,#00142f 60%,#000e22);
+}
+.claim-ocean .fiber {
+  top: 47%;
+  left: 50%;
+  width: max(100%, 810px);
+  height: clamp(240px, 26vw, 500px);
+  transform: translate(-50%, -58%) rotate(-5deg);
+  opacity: .72;
+}
+.sl-claim header,.sl-claim footer,.claim-brand,.claim-network,.sl-claim footer a {
+  display: flex;
+  align-items: center;
+}
+.sl-claim header,.sl-claim footer {
+  justify-content: space-between;
+}
+.sl-claim header {
+  width: min(100%, 1140px);
+  padding: clamp(18px, 3.4svh, 34px) 0;
+}
+.claim-brand {
+  font-size: clamp(21px, 3vw, 26px);
+  font-weight: 800;
+  letter-spacing: -.04em;
+  gap: 10px;
+}
+.claim-network {
+  gap: 9px;
+  font-size: 13px;
+  font-weight: 650;
+  color: #d4eaff;
+}
+.claim-network::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #00efc1;
+  box-shadow: 0 0 12px #00efc1aa;
+}
+.claim-stage {
+  width: min(100%, 490px);
+  margin-block: auto;
+  padding: 8px 0 clamp(24px, 5svh, 60px);
+}
+.sl-claim article {
+  position: relative;
+  padding: 22px clamp(18px, 5vw, 30px);
+  border-radius: 30px;
+  border: 1px solid transparent;
+  background:
+    radial-gradient(ellipse 72% 210px at 50% 0, #007cec66, transparent) padding-box,
+    linear-gradient(160deg,#062952fa,#031b38fc 42%,#03152efc) padding-box,
+    linear-gradient(165deg,#3ca5f4,#185384 31%,#175583 91%,#1793ba) border-box;
+  box-shadow: 0 28px 82px #00091faa, 0 0 60px #006dff22, inset 0 1px 1px #adfaff20;
+  overflow-wrap: anywhere;
+}
+.claim-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 106px;
+  height: 78px;
+  margin: 0 auto 12px;
+  background: radial-gradient(ellipse, #009dff55, transparent 70%);
+}
+.claim-art img {
+  width: 118px;
+  max-width: none;
+  position: absolute;
+  filter: drop-shadow(0 6px 13px #009aff44);
+}
+.claim-art span {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  color: #00374b;
+  background: #35ffd0;
+  border-radius: 50%;
+  border: 3px solid #032d53;
+  box-shadow: 0 0 22px #00ffbf42;
+}
+.sl-claim footer {
+  padding: 18px 8px 0;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 650;
+}
+.sl-claim footer a {gap: 5px}
+.sl-claim footer a:hover {color: var(--cyan)}
+.sl-claim :is(a, button, summary):focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .claim-stage {animation: claim-enter .52s cubic-bezier(.2,.8,.2,1) both}
+  .claim-art img {animation: claim-drift 4.6s ease-in-out infinite}
+  .claim-art span {animation: claim-check .52s cubic-bezier(.16,1.6,.4,1) both}
+  .sl-claim[data-pending=true] .claim-art img {animation-duration: 1.65s}
+  .sl-claim[data-pending=true] .claim-art::after {
+    content: "";
+    position: absolute;
+    width: 76px;
+    height: 76px;
+    border: 1px solid var(--cyan);
+    border-radius: 50%;
+    animation: claim-pulse 1.6s ease-out infinite;
+  }
+}
+@keyframes claim-enter {from {opacity: 0; transform: translateY(12px)}}
+@keyframes claim-drift {50% {transform: translateY(-5px) rotate(-5deg)}}
+@keyframes claim-check {from {opacity: 0; transform: scale(.45)}}
+@keyframes claim-pulse {from {opacity: .7} to {transform: scale(1.65); opacity: 0}}
