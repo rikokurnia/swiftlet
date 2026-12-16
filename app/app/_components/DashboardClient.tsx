@@ -498,7 +498,7 @@ export function DashboardClient() {
     try {
       await cancelClaimById(claimId);
       flashSuccessWave();
-      notify("Claim link cancelled — 0-second refund completed.");
+      notify("Claim link cancelled — refund confirmed by Fiber.");
       void refreshWallet(true);
     } catch (error) {
       const msg =

@@ -1,5 +1,6 @@
 "use client"
 import {ccc} from '@ckb-ccc/connector-react'
+import {createPortal} from 'react-dom'
 import {useEffect,useState} from 'react'
 
 export type WalletProps={onAddress?:(value:string)=>void}
@@ -26,5 +27,6 @@ function Badge({onAddress}:WalletProps){
   </button>
 }
 export default function Connector(props:WalletProps){
-  return <ccc.Provider><Badge {...props}/></ccc.Provider>
+  const [anchor,setAnchor]=useState<HTMLSpanElement|null>(null)
+  return <><span ref={setAnchor}/>{anchor&&createPortal(<ccc.Provider>{createPortal(<Badge {...props}/>,anchor)}</ccc.Provider>,document.body)}</>
 }
