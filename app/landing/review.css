@@ -8,10 +8,10 @@
     font-size: 1.72cqw;
     container-type: inline-size;
   }
-  .review-card strong { font-size: 6.45cqw }
+  .review-card strong { font-size: 5.7cqw }
   .review-card span { color: #88daff; font-size: 5cqw }
   .recipient { padding: 4.5cqw 0 3.5cqw; font-size: 5.55cqw; gap: 5cqw; border-bottom: 1px solid #9bacbf }
-  .recipient strong { margin-left: auto; font-size: 7.1cqw }
+  .recipient strong { margin-left: auto; font-size: 6.2cqw }
   .avatar {
     background: linear-gradient(135deg, cyan, #004cff 54%, #00154c);
     width: 14cqw; aspect-ratio: 1; border-radius: 50%; border: 1px solid #54bdff;
@@ -27,9 +27,9 @@
     margin-inline: -1.4cqw; font-size: 5.8cqw; padding: 2.8cqw;
     font-weight: 750; border-radius: 100px; background: var(--aqua); color: var(--ink);
   }
-  .steps { border-left: 1px solid var(--rule); padding-left: 3.1cqw; flex: 1 }
-  .steps h2 { font-size: 4.85cqw }
-  .steps ol { margin: 2cqw .7cqw 3.4cqw; font-size: 1.92cqw }
+  .steps { display: flex; flex-direction: column; justify-content: center; border-left: 1px solid var(--rule); padding-left: 3.1cqw; flex: 1 }
+  .steps h2 { font-size: clamp(30px,3.6cqw,42px) }
+  .steps ol { margin: 2cqw .7cqw 3.4cqw; font-size: clamp(15px,1.57cqw,18px) }
   .steps li { width: 24%; position: relative }
   .steps li::before {
     content: ""; display: block; width: 1.1em; height: 1.1em; margin: auto auto .38em;
@@ -41,7 +41,7 @@
   .steps ol::before {
     content: ""; position: absolute; inset: .54em 12% auto; height: 1px; background: var(--aqua);
   }
-  .steps p { gap: 1.25cqw; font-size: 1.62cqw; letter-spacing: -.012em }
+  .steps p { gap: 1.25cqw; font-size: clamp(13px,1.39cqw,16px); letter-spacing: -.012em }
   .steps p svg { width: 6.8cqw; filter: drop-shadow(0 0 5px #009dff) }
 }
 @keyframes beacon { 12% { transform: scale(1.2); background: white } 28% { transform: none } }
