@@ -1,0 +1,153 @@
+import {useEffect,useRef,useState} from 'react'
+import {api,origin,list,type Wallet as Status,type RecordItem} from '../lib/api'
+import {useChat} from '../lib/chat'
+import {review} from '../lib/review'
+import {Brand,Welcome} from './Brand'
+import {Wallet} from './Wallet'
+import {Quick,Dock,Composer,type Tab} from './Dock'
+import {Contacts} from './Contacts'
+import {Records} from './Records'
+import {Icon} from './Icon'
+import {Fiber} from './Fiber'
+import {Card} from './Card'
+
+declare const chrome:{
+  windows:{getCurrent:()=>Promise<{id:number}>},
+  sidePanel:{open:(options:{windowId:number})=>Promise<void>}
+}
+export function App({panel=false}:{panel?:boolean}){
+  const [started,start]=useState(false)
+  const [wallet,setWallet]=useState<Status>()
+  const [tab,select]=useState<Tab>('Chat')
+  const [sheet,open]=useState('')
+  const [notice,tell]=useState('')
+  const [windowId,identify]=useState<number>()
+  const dialog=useRef<HTMLDialogElement>(null)
+  const scroll=useRef<HTMLDivElement>(null)
+  const timer=useRef(0)
+  const request=useRef(0)
+  function notify(s:string){
+    tell(s)
+    clearTimeout(timer.current)
+    timer.current=window.setTimeout(()=>tell(''),3200)
+  }
+  async function refresh(loud=false){
+    const id=++request.current
+    try{
+      const data=await api<Status>('wallet/status')
+      if(!data||!(data.address||data.ckb_address||data.channels||data.balance_ckb!=null||data.available_balance_ckb!=null))throw Error()
+      if(request.current===id)setWallet(data)
+    }catch{
+      if(request.current!==id)return
+      setWallet(undefined)
+      if(loud)notify('Wallet unavailable. Reconnect in settings.')
+    }
+  }
+  const chat=useChat(refresh)
+  const {messages,pending,busy,draft,change}=chat
+  function connect(){
+    localStorage.started='yes'
+    start(true)
+    void refresh(true)
+  }
+  function restore(){
+    if(!panel||!localStorage.handoff)return
+    const state=JSON.parse(localStorage.handoff)
+    localStorage.removeItem('handoff')
+    if(Date.now()-state.time>15000)return
+    start(true)
+    select(state.tab)
+    chat.set(state.messages)
+    change(state.draft)
+    try{chat.prepare(state.items?review({items:state.items}):undefined)}catch{notify('Review expired.')}
+  }
+  useEffect(()=>{
+    if(typeof chrome!=='undefined')void chrome.windows?.getCurrent().then(w=>identify(w.id))
+    start(!!localStorage.started)
+    restore()
+    addEventListener('storage',restore)
+    return ()=>removeEventListener('storage',restore)
+  },[])
+  useEffect(()=>{
+    if(!started)return
+    const sync=()=>{if(!document.hidden)void refresh()}
+    sync()
+    const interval=setInterval(sync,30000)
+    addEventListener('focus',sync)
+    return ()=>{clearInterval(interval);removeEventListener('focus',sync)}
+  },[started,tab])
+  useEffect(()=>{
+    if(sheet)dialog.current?.showModal()
+    else dialog.current?.close()
+  },[sheet])
+  useEffect(()=>{
+    const el=scroll.current
+    if(!el)return
+    el.scrollTop=tab==='Chat'?el.scrollHeight:0
+  },[messages,pending,busy,tab])
+  async function pin(){
+    if(windowId==null)return notify('Side panel requires the Chrome extension.')
+    try{
+      localStorage.handoff=JSON.stringify({time:Date.now(),messages,draft,tab,items:pending?.items})
+      await chrome.sidePanel.open({windowId})
+      window.close()
+    }catch{localStorage.removeItem('handoff');notify('Unable to open the side panel.')}
+  }
+  async function copy(s:string){
+    try{await navigator.clipboard.writeText(s);notify('Copied to clipboard.')}
+    catch{notify('Unable to access clipboard.')}
+  }
+  function choose(action:number){
+    if(action===1){open('Contacts');return}
+    change(action===0?'Pay invoice ':'Create a claim link for ')
+    document.querySelector<HTMLInputElement>('.composer input')?.focus()
+  }
+  function refund(item:RecordItem){
+    if(pending||busy)return notify('Finish the current request in Chat first.')
+    try{
+      chat.prepare(review({...item,claim_id:item.id,route:'CANCEL'}))
+      select('Chat')
+    }catch{notify('Invalid claim details. Refresh Links.')}
+  }
+  const claims=list(wallet?.claims??wallet?.active_claims)
+  const activity=list(wallet?.activity??[...list(wallet?.direct_payments),...claims])
+  const home=tab==='Chat'&&!messages.length&&!pending&&!busy
+  if(!started)return <Welcome start={connect} panel={panel}/>
+  return <main className={panel?'panel':''}>
+    <header>
+      {tab==='Chat'&&!home&&!busy&&!pending&&<button aria-label="New chat" onClick={()=>{chat.set([]);change('');localStorage.removeItem('sessionId')}}><Icon name="back"/></button>}
+      <Brand/><span><i/>Pudge</span>
+      {!panel&&<button title="Pin to Side Panel" aria-label="Pin to Side Panel" onClick={pin} disabled={!!busy}><Icon name="panel"/></button>}
+      <button aria-label="Settings" onClick={()=>open('Settings')}><Icon name="gear"/></button>
+    </header>
+    <Wallet data={wallet} small={!home} copy={copy} connect={()=>open('Settings')}/>
+    <div className="scroll" ref={scroll}>
+      {home?<div className="home"><Fiber/><h1>How can I help you pay?</h1><Quick choose={choose}/></div>:
+      tab==='Chat'?<div className="thread">
+        {messages.map((m,i)=><div className={'message'+(m.mine?' mine':'')} key={i}>{m.text}
+          {m.links?.map(url=><div key={url}><button className="text" onClick={()=>copy(url)}>Copy for chat · {url.split('/').pop()}</button></div>)}
+        </div>)}
+        {busy&&<div className="processing" role="status"><Fiber busy/><h2>{busy}</h2><p>{messages.at(-1)?.text}</p></div>}
+        {pending&&<Card review={pending} cancel={()=>chat.cancel()} confirm={chat.confirm} edit={pending.kind==='refund'?undefined:()=>chat.cancel(true)}/>}
+      </div>:<div className="records">
+        <div className="row"><h2>{tab==='Links'?'Claim links':'Activity'}</h2><button className="text" onClick={()=>refresh(true)}>Refresh</button></div>
+        <Records rows={tab==='Links'?claims:activity} refund={tab==='Links'?refund:undefined} connected={!!wallet} copy={copy}/>
+      </div>}
+    </div>
+    <footer>
+      {tab==='Chat'&&<Composer text={draft} change={change} contacts={()=>open('Contacts')} send={chat.send} locked={!!busy||!!pending} notify={notify}/>}
+      <Dock tab={tab} go={select}/>
+    </footer>
+    <dialog ref={dialog} onClose={()=>open('')}>
+      <div className="row"><h2>{sheet}</h2><button aria-label="Close" onClick={()=>open('')}><Icon name="close"/></button></div>
+      {sheet==='Contacts'?<Contacts select={name=>{open('');change(draft?draft+' '+name:'Send to '+name+' ')}}/>:
+      <div className="fields">
+        <p>CKB · Pudge Testnet</p>
+        <small>{wallet?.address||wallet?.ckb_address||(wallet?'Swiftlet vault':'Wallet disconnected')}</small>
+        <a href={origin+'/app'} target="_blank" rel="noreferrer">Open Swiftlet wallet ↗</a>
+        <button className="primary" onClick={()=>{open('');void refresh(true)}}>Refresh connection</button>
+      </div>}
+    </dialog>
+    {notice&&<div className="notice" role="status">{notice}</div>}
+  </main>
+}
