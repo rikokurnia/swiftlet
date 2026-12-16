@@ -1,0 +1,69 @@
+@import "@fontsource-variable/mona-sans";
+
+.swiftlet {
+  --aqua: #00f8fa;
+  --ink: #001128;
+  --rule: #a0b7d4;
+  background:
+    radial-gradient(ellipse 85% 7% at 48% 0%, #00255575, transparent),
+    linear-gradient(90deg, #00428e, #00204b 8%, transparent 21% 79%, #00204b 92%, #00428e),
+    linear-gradient(#001630, #001d40);
+  color: #fafaff;
+  font-family: "Mona Sans Variable", Arial, sans-serif;
+  font-weight: 600;
+  line-height: 1.2;
+  overflow: clip;
+  min-height: 100svh;
+  container-type: inline-size;
+}
+
+.swiftlet .frame {
+  max-width: 1320px;
+  margin-inline: auto;
+  container-type: inline-size;
+}
+
+.swiftlet :is(h1,h2,h3,.brand) {
+  font-weight: 785;
+  letter-spacing: -.027em;
+  line-height: 1.02;
+  text-shadow: 0 .07em .13em #0006;
+}
+
+.swiftlet :is(a,summary,button):focus-visible {
+  outline: 3px solid white;
+  outline-offset: 5px;
+}
+
+.swiftlet .pill {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--aqua);
+  color: #000b15;
+  font-weight: 740;
+  border-radius: 99px;
+  gap: .45em;
+  transition: transform .25s, box-shadow .25s, background-color .25s;
+}
+
+.swiftlet .pill svg { width: .92em; transition: transform .25s }
+.swiftlet .pill:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 25px #00faff59;
+  background-color: #62ffff;
+}
+.swiftlet .pill:hover svg { transform: translate(10%, -10%) }
+.swiftlet .pill:active { transform: scale(.97) }
+.swiftlet :is(section,div)[id] { scroll-margin-top: 6vh }
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.swiftlet) { scroll-behavior: smooth }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .swiftlet *, .swiftlet *::before, .swiftlet *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
