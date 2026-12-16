@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Footer } from "./landing/footer";
 import { Closing } from "./landing/closing";
 import { FAQ } from "./landing/faq";
 import { Review } from "./landing/review";
@@ -25,6 +26,7 @@ export default function Home() {
           <FAQ />
           <Closing />
         </main>
+        <Footer />
       </div>
     </div>
   );

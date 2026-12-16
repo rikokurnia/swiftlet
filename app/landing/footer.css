@@ -1,0 +1,12 @@
+.swiftlet {
+  footer { padding: 3.5cqw 4.4cqw; gap: 4cqw; font-size: 1.8cqw }
+  .network { margin-left: auto; padding-right: 3.4cqw; border-right: 1px solid var(--rule) }
+}
+
+@media (max-width: 700px) {
+  .swiftlet {
+    footer { flex-wrap: wrap; padding: 6cqw; gap: 5cqw; font-size: 4cqw; justify-content: center }
+    .network { padding: 0; border: 0; font-size: 3.7cqw }
+    footer a:not(.brand) { width: 27%; text-align: center; padding: 12px 0 }
+  }
+}
