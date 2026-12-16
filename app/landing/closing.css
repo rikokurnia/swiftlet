@@ -1,14 +1,27 @@
 .swiftlet {
   .closing {
     margin-top: 6cqw; padding: 4.5cqw 0 0 5.8cqw; height: 34.5cqw;
-    background: radial-gradient(ellipse 54% 65% at 80% 79%, #0084cc99, transparent 80%);
+    background: radial-gradient(ellipse 56% 48% at 75% 72%, #0084cc99, transparent 80%);
   }
   .closing h2 { font-size: 5.34cqw }
   .closing .pill { font-size: 2.6cqw; width: 32.6cqw; height: 5.7cqw; margin-top: 3.1cqw }
-  .closing .fiber { bottom: -1.9cqw; mask-image: linear-gradient(90deg, black 41%, transparent 68%) }
+  .closing .fiber { bottom: -.65cqw; mask-image: linear-gradient(90deg, black 41%, transparent 68%) }
+  .pavilion img {
+    clip-path: polygon(0 0, 12% 0, 12% 32%, 34% 32%, 34% 0, 100% 0, 100% 84%, 0 84%);
+  }
   .pavilion {
-    right: -2cqw; top: -1.3cqw; width: 63cqw;
+    right: -2cqw; top: -2.6cqw; width: 63cqw;
     filter: drop-shadow(0 0 2cqw #009effaa);
+  }
+  .pavilion::after {
+    content: ""; position: absolute; inset: 84% 5% 0 8%;
+    background:
+      repeating-linear-gradient(0deg, transparent 0 5px, #03aaff70 6px, transparent 7px),
+      linear-gradient(90deg, transparent, #0bf8 8%, transparent 12%, #00d9ffa1 23%, #003c92 28%, #00ddff 34%, #0076da 36%, #002673 43%, #adffff 48%, #007aff 52%, #003981 65%, #00d9ff 74%, #003cb7 78%, #00bfff8c 90%, transparent);
+    mask-image: linear-gradient(#000, #0006 35%, transparent);
+    filter: blur(2px);
+    animation: shimmer 5s ease-in-out infinite;
+    transform-origin: top;
   }
   .closing::before {
     content: ""; position: absolute; inset: 74% 0 0;
@@ -17,6 +30,8 @@
     mask-image: linear-gradient(transparent, black 14%, transparent 95%);
   }
 }
+
+@keyframes shimmer { 50% { opacity: .72; transform: scaleY(.82) } }
 
 @media (max-width: 700px) {
   .swiftlet {
