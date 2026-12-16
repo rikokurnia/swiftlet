@@ -1,3 +1,7 @@
+.swiftlet-dash :is(.sw-welcome-wave, .sw-rail-wave) {
+  mask-image: linear-gradient(90deg, transparent, black 16% 84%, transparent);
+}
+
 /* Match the welcome screen to the space between the toolbar and composer. */
 @media (min-width: 821px) {
   .swiftlet-dash {
