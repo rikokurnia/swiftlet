@@ -3,7 +3,7 @@
   "private": true,
   "scripts": {
     "build": "next build --webpack && node package.mjs",
-    "test": "node --experimental-strip-types --test tests/*.mjs"
-  },
-  "type": "module"
+    "test": "tsc --ignoreConfig --target es2022 --module commonjs --skipLibCheck --outDir .qa lib/amount.ts lib/review.ts && node --test tests/review.cjs",
+    "visual": "node tests/visual.cjs"
+  }
 }
