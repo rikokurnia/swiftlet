@@ -1,0 +1,55 @@
+import {useRef,useState} from 'react'
+import {api,linkFor,type RecordItem} from './api'
+import {review,endpoint,type Review} from './review'
+
+export type Message={mine?:boolean,text:string,links?:string[]}
+type Reply={reply?:string,confirmation_card?:unknown}
+type Result={status?:string,claims?:RecordItem[],id?:string,success?:boolean}
+export function useChat(refresh:()=>void){
+  const [messages,set]=useState<Message[]>([])
+  const [draft,change]=useState('')
+  const [pending,prepare]=useState<Review>()
+  const [busy,setBusy]=useState('')
+  const guard=useRef(false)
+  function append(message:Message){set(old=>[...old,message])}
+  async function send(){
+    const message=draft.trim()
+    if(!message||guard.current||pending)return
+    guard.current=true
+    append({mine:true,text:message})
+    change('')
+    setBusy('Checking payment route…')
+    try{
+      const session_id=localStorage.sessionId ||= crypto.randomUUID()
+      const data=await api<Reply>('agent/chat',{message,session_id})
+      if(data.confirmation_card)prepare(review(data.confirmation_card))
+      else if(typeof data.reply==='string' && data.reply)append({text:data.reply})
+      else throw Error()
+    }catch{
+      append({text:'Couldn’t prepare this request. Nothing was sent. Check your connection or edit your message.'})
+      change(message)
+    }finally{guard.current=false;setBusy('')}
+  }
+  async function confirm(){
+    if(!pending||guard.current)return
+    guard.current=true
+    prepare(undefined)
+    setBusy('Processing request…')
+    try{
+      const current=review(pending)
+      const result=await api<Result>(endpoint(current),current.kind==='refund'?{}:{items:current.items})
+      if(!result||result.success===false||result.status==='FAILED')throw Error()
+      const claims=result.claims??(result.id?[result as RecordItem]:[])
+      const links=current.kind==='lock'?claims.filter(c=>c.status==='HELD'&&/^[\w-]+$/.test(c.id)).map(c=>linkFor(c.id)):[]
+      append({text:links.length?'Claim links ready to share.':'Request submitted. Check Activity for settlement.',links})
+    }catch{
+      append({text:'Unable to verify the result. Check Links and Activity before trying again.'})
+    }finally{guard.current=false;setBusy('');refresh()}
+  }
+  function cancel(edit=false){
+    if(edit)change(messages.at(-1)?.text||'')
+    prepare(undefined)
+    if(!edit)append({text:'Review cancelled. No funds moved.'})
+  }
+  return {messages,set,draft,change,pending,prepare,busy,send,confirm,cancel}
+}
