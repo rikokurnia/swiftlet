@@ -1,0 +1,41 @@
+/* Keep the static layout intact when scroll timelines are unavailable. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .swiftlet {
+      .hero { view-timeline-name: --hero }
+      .pocket {
+        animation: stow linear both;
+        animation-timeline: --hero;
+        animation-range: exit 0% exit 85%;
+      }
+      .speech {
+        animation: recede linear both;
+        animation-timeline: --hero;
+        animation-range: exit 0% exit 55%;
+      }
+      .method, .review-card, .pavilion {
+        animation: arrive linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 70%;
+      }
+      .method:nth-child(3) { animation-range: entry 8% entry 78% }
+      .method:last-child { animation-range: entry 16% entry 86% }
+      .review-card { --angle: -2deg; --shift: -6% }
+      .pavilion {
+        transform-origin: 50% 86%;
+        animation-name: emerge;
+      }
+    }
+  }
+}
+
+@keyframes stow { to { translate: 0 12%; rotate: -6deg; scale: .95 } }
+@keyframes recede { to { translate: 0 -20%; opacity: 0 } }
+@keyframes arrive {
+  from { translate: var(--shift, 0%) 13%; rotate: var(--angle, 0deg); opacity: .45 }
+  to { translate: 0 0; rotate: 0deg; opacity: 1 }
+}
+@keyframes emerge {
+  from { scale: .92; translate: 0 5%; opacity: .68 }
+  to { scale: 1; translate: 0 0; opacity: 1 }
+}

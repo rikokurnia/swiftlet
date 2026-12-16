@@ -7,6 +7,7 @@ import { Features } from "./landing/features";
 import { Hero } from "./landing/hero";
 import "./landing/base.css";
 import { Navigation } from "./landing/navigation";
+import "./landing/motion.css";
 
 export const metadata: Metadata = {
   title: "Swiftlet | Send CKB with AI",
