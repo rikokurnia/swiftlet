@@ -1,4 +1,4 @@
-import {shannons} from './amount.ts'
+import {shannons} from './amount'
 
 export const routes = {
   FIBER_INVOICE:'Fiber Invoice', FIBER_KEYSEND:'Fiber Keysend',

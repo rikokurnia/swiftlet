@@ -2,8 +2,8 @@ import {Icon} from './Icon'
 export function Brand(){
   return <strong className="brand"><img src="/Swiftlet/brand/swiftlet.svg" alt=""/>Swiftlet</strong>
 }
-export function Welcome({start}:{start:()=>void}){
-  return <main className="welcome">
+export function Welcome({start,panel}:{start:()=>void,panel:boolean}){
+  return <main className={panel?'welcome panel':'welcome'}>
     <Brand/>
     <div className="pavilion">
       <img src="/Swiftlet/onboarding/pavilion.webp" alt=""/>

@@ -48,7 +48,6 @@ export function App({panel=false}:{panel?:boolean}){
   function connect(){
     localStorage.started='yes'
     start(true)
-    void refresh(true)
   }
   function restore(){
     if(!panel||!localStorage.handoff)return
@@ -71,7 +70,7 @@ export function App({panel=false}:{panel?:boolean}){
   useEffect(()=>{
     if(!started)return
     const sync=()=>{if(!document.hidden)void refresh()}
-    sync()
+    void refresh(tab==='Chat')
     const interval=setInterval(sync,30000)
     addEventListener('focus',sync)
     return ()=>{clearInterval(interval);removeEventListener('focus',sync)}
