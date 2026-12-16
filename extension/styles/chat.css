@@ -7,7 +7,7 @@
 .processing{text-align:center;margin:6vh -5.55% 0}
 .processing h2{font-size:5.5cqw;margin:8px 0}
 .processing p{white-space:nowrap;text-overflow:ellipsis;overflow:hidden;padding:0 10%}
-.ready{display:flex;align-items:center;gap:10px;margin-bottom:11px;font-weight:540}
+.ready{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-weight:540}
 .ready .fiber{width:48px;height:17px}
 :where(.thread,.records,dialog:not(.sl-tour)) section{border-radius:16px;padding:13px 16px;background:#001933ad;border-color:#0085bf;margin-bottom:9px}
 .review section{padding-bottom:0}
@@ -16,7 +16,7 @@
 .recipient b{font-size:5cqw;max-width:52%}
 .avatar{width:39px;height:39px;display:grid;place-items:center;background:linear-gradient(135deg,#00baff,#004adb 72%);border-radius:50%;box-shadow:inset 1px 1px 3px #71eeff;font-size:14px;font-weight:660}
 details{font-size:12px;cursor:pointer;margin:5px 0}
-.route{border-top:1px solid #23517a;padding:11px 0 14px;font-weight:530;font-size:14px}
+.route{border-top:1px solid #23517a;padding:8px 0 10px;font-weight:530;font-size:14px}
 .cancel{color:var(--muted);width:100%;height:40px}
 .records .row,.records p,.records small,.fields,.contact{margin:9px 0}
 .records section .text,.thread .text{margin:4px 0}
