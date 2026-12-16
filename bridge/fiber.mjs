@@ -47,7 +47,7 @@ export const invoice = (payment_hash) => hub("get_invoice", { payment_hash });
 export const payment = (rpc, payment_hash) =>
   rpc("get_payment", { payment_hash });
 export async function parse(invoice) {
-  check(/^fibt1[a-z0-9]+$/.test(invoice), "Expected Pudge invoice");
+  check(/^fibt[0-9]*1[a-z0-9]+$/.test(invoice), "Expected Pudge invoice");
   const { invoice: i } = await sender("parse_invoice", { invoice });
   const attrs = Object.assign({}, ...i.data.attrs);
   check(

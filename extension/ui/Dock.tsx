@@ -21,7 +21,7 @@ export function Composer({text,change,send,contacts,locked,notify}:{
       if(f.size>8192)return notify('Choose an invoice text file under 8 KB.')
       try {
         const invoice=(await f.text()).trim()
-        if(!/^fibt1[a-z0-9]+$/.test(invoice))return notify('Expected a Fiber testnet invoice.')
+        if(!/^fibt[0-9]*1[a-z0-9]+$/.test(invoice))return notify('Expected a Fiber testnet invoice.')
         change('Pay invoice '+invoice)
       }catch{notify('Unable to read invoice.')}
     }}/>

@@ -39,7 +39,7 @@ export const ROUTE_META: Record<
 
 const VALID_ROUTES = new Set<string>(Object.keys(ROUTE_META));
 const SLUG_RE = /^[\w-]+$/;
-const FIBER_INVOICE_RE = /^fibt1[a-z0-9]+$/i;
+const FIBER_INVOICE_RE = /^fibt[0-9]*1[a-z0-9]+$/i;
 const CKB_ADDRESS_RE = /^ckt1[a-z0-9]+$/i;
 const FIBER_PUBKEY_RE = /^(0x)?0[23][a-f\d]{64}$/i;
 

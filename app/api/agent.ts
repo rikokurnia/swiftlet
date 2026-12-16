@@ -12,7 +12,20 @@ const input = z.object({
     )
     .default([]),
 });
+const prompts = {
+  en: "Please review the details before confirming.",
+  id: "Periksa dulu rinciannya sebelum konfirmasi, ya.",
+  es: "Revisa los detalles antes de confirmar.",
+  zh: "请先核对详情，再确认。",
+  ja: "内容を確認してから、確定してください。",
+  fr: "Vérifiez les détails avant de confirmer.",
+  pt: "Revise os detalhes antes de confirmar.",
+  tl: "Suriin ang mga detalye bago kumpirmahin.",
+  ko: "확정하기 전에 세부 정보를 확인해 주세요.",
+  de: "Bitte prüfe die Angaben vor der Bestätigung.",
+};
 const plan = z.object({
+  language: z.string().describe("ISO 639-1 language code of the current request"),
   reply: z
     .string()
     .describe(
@@ -68,7 +81,7 @@ Links are specifically designed for ANY name, including people NOT saved in cont
         .map((m) => ({ ...m, content: m.content.slice(0, 800) })),
       {
         role: "user",
-        content: message.replace(/fibt1[a-z0-9]+/g, "fibt1 [Pudge invoice]"),
+        content: message.replace(/fibt[0-9]*1[a-z0-9]+/g, "fibt1 [Pudge invoice]"),
       },
     ],
     tools: {
@@ -84,11 +97,11 @@ Links are specifically designed for ANY name, including people NOT saved in cont
     throw new ApiError("Please review one batch at a time.");
   const response = proposal ? plan.parse(proposal.input) : undefined;
   const p = response?.intent === "talk" ? undefined : response;
-  const reply = response?.reply || result.text;
+  const reply = p && Object.hasOwn(prompts,p.language) ? prompts[p.language as keyof typeof prompts] : response?.reply || result.text;
   if (!reply) throw new ApiError("No response from Gemini", 502);
   const items: ReviewItem[] = [];
   if (p?.intent === "invoice") {
-    const invoices = message.match(/fibt1[a-z0-9]+/g);
+    const invoices = message.match(/fibt[0-9]*1[a-z0-9]+/g);
     if (invoices?.length !== 1) throw new ApiError("Paste one Pudge invoice.");
     const destination = invoices[0];
     const parsed = await bridge<{ description?: string; amount_ckb: string }>(

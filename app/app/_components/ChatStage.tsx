@@ -191,7 +191,7 @@ export function ChatStage({
     }
     try {
       const content = (await file.text()).trim();
-      if (!/^fibt1[a-z0-9]+$/i.test(content)) {
+      if (!/^fibt[0-9]*1[a-z0-9]+$/i.test(content)) {
         onNotify("Expected a valid Fiber Pudge testnet invoice (fibt1...).");
         return;
       }

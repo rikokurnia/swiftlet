@@ -165,7 +165,7 @@ export default function Page() {
                   !left ||
                   !(l1
                     ? address.trim().startsWith("ckt1")
-                    : invoice.trim().startsWith("fibt1"))
+                    : invoice.trim().startsWith("fibt"))
                 }
                 onClick={submit}
               >

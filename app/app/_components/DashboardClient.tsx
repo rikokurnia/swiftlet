@@ -60,7 +60,7 @@ function summarizePromptForProcessing(prompt: string): string {
   if (amountMatch) {
     return `${amountMatch[1]} CKB · Verifying Fiber liquidity`;
   }
-  if (/fibt1[a-z0-9]+/i.test(prompt)) {
+  if (/fibt[0-9]*1[a-z0-9]+/i.test(prompt)) {
     return "Decoding Fiber invoice route";
   }
   return "Analyzing payment intent in any language";

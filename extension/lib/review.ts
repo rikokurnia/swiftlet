@@ -36,7 +36,7 @@ export function review(card:unknown):Review {
       return {...base,route,expires_at}
     }
     if(!valid(destination)) return fail()
-    if(route==='FIBER_INVOICE' && !/^fibt1[a-z0-9]+$/.test(destination)) return fail()
+    if(route==='FIBER_INVOICE' && !/^fibt[0-9]*1[a-z0-9]+$/.test(destination)) return fail()
     if(route==='FIBER_TO_L1' && !/^ckt1[a-z0-9]+$/.test(destination)) return fail()
     if(route==='FIBER_KEYSEND' && !/^(0x)?0[23][a-f\d]{64}$/i.test(destination)) return fail()
     return {...base,route:route as Item['route'],destination}

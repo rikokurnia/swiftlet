@@ -51,7 +51,7 @@ export async function status(owner) {
     .map((c) => ({
       channel_id: c.channel_id,
       peer_id: c.pubkey,
-      state: c.state.state_name ?? c.state,
+      state: c.state.state_name === "ChannelReady" ? "CHANNEL_READY" : c.state.state_name ?? c.state,
       local_balance: c.local_balance,
       remote_balance: c.remote_balance,
       offered_tlc_balance: c.offered_tlc_balance,
@@ -60,7 +60,9 @@ export async function status(owner) {
   const ready = channels.filter(
     (c) => c.state === "CHANNEL_READY" && c.peer_id === peer.pubkey,
   );
-  const funding = ready[0]?.channel_outpoint?.tx_hash;
+  const outpoint = ready[0]?.channel_outpoint;
+  const funding = typeof outpoint === 'string' && /^0x[0-9a-f]{72}$/.test(outpoint)
+    ? outpoint.slice(0,66) : outpoint?.tx_hash;
   const balance = ready.reduce((n, c) => n + BigInt(c.local_balance), 0n);
   const available = ready.reduce(
     (n, c) => n + BigInt(c.local_balance) - BigInt(c.offered_tlc_balance),
