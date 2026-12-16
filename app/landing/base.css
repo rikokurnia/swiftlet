@@ -6,7 +6,7 @@
   --rule: #a0b7d4;
   background:
     radial-gradient(ellipse 85% 7% at 48% 0%, #004db682, transparent),
-    linear-gradient(90deg, #00428e, #00204b 8%, transparent 21% 79%, #00204b 92%, #00428e),
+    linear-gradient(90deg, #003471, #00204b 8%, transparent 21% 79%, #00204b 92%, #003471),
     linear-gradient(#001630, #001d40);
   color: #fafaff;
   font-family: "Plus Jakarta Sans Variable", Arial, sans-serif;
@@ -18,7 +18,7 @@
 }
 
 .swiftlet .frame {
-  max-width: 1320px;
+  max-width: 1152px;
   margin-inline: auto;
   container-type: inline-size;
 }
@@ -27,15 +27,9 @@
   font-weight: 800;
   letter-spacing: -.017em;
   line-height: 1.02;
-  text-shadow: 0 .07em .13em #0006;
+  text-shadow: 0 .04em .11em #0004;
 }
 
-@media (min-width: 701px) {
-  .swiftlet h2 { transform: scaleX(1.057); transform-origin: left }
-  .swiftlet #features h2 { transform-origin: center; transform: scaleX(1.11) }
-  .swiftlet h1 { transform: scaleX(1.03); transform-origin: left }
-  .swiftlet h1 span { display: inline-block; transform: scaleX(1.045); transform-origin: left }
-}
 
 .swiftlet :is(a,summary,button):focus-visible {
   outline: 3px solid white;
@@ -62,7 +56,7 @@
 }
 .swiftlet .pill:hover svg { transform: translate(10%, -10%) }
 .swiftlet .pill:active { transform: scale(.97) }
-.swiftlet :is(section,div)[id] { scroll-margin-top: 6vh }
+.swiftlet :is(section,div)[id] { scroll-margin-top: 100px }
 
 @media (prefers-reduced-motion: no-preference) {
   html:has(.swiftlet) { scroll-behavior: smooth }
