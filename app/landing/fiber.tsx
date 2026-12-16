@@ -10,14 +10,14 @@ function strand(t: number, offset: number, end: boolean) {
   // Each anchor carries a tangent shared by its incoming and outgoing segments.
   const s = offset;
   const anchors = end ? [
-    [-700, 120, 0], [40, 112 + 21*s, 0], [260, 135 + a + 10*s, -.04],
+    [-700, 120, .01], [40, 112 - 21*s, .05*s], [260, 135 + a + 10*s, -.04],
     [338, 138 - 9*s, -.18], [441, 98 + b - 12*s, 0], [530, 100 + a, -.2],
     [730, 52, 0],
   ] : [
-    [-700, 130, 0], [-65, 84 + 41*s, .08],
+    [-700, 130, 0], [-65, 84 - 41*s, .08],
     [155, 164 + 13*s + a, -.05], [345, 152 - 33*s + b, 0],
-    [575, 154 + a, -.16], [768, 163 + 26*s + b, -.02],
-    [984, 79 - 66*s, -.17], [1650, 120, 0],
+    [575, 154 + a, -.12 - .14*s], [768, 163 + 26*s + b, -.02],
+    [984, 81 - 42*s, -.17], [1650, 120, 0],
   ];
   curve.moveTo(anchors[0][0], anchors[0][1]);
   for (let i = 1; i < anchors.length; i++) {
@@ -46,7 +46,7 @@ function paint(ctx: CanvasRenderingContext2D, t: number, end: boolean) {
   ctx.strokeStyle = spectrum;
   for (let i = -15; i <= 15; i++) {
     ctx.globalAlpha = .65 - Math.abs(i) * .022;
-    ctx.lineWidth = .8;
+    ctx.lineWidth = .72;
     ctx.stroke(strand(t, i / 15, end));
   }
 

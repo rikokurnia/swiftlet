@@ -25,7 +25,7 @@ export function Closing() {
         {[668,704,741,777,814].map((x,i) =>
           <path key={x} d={`M${x} ${302+i*11}V442`} stroke="#001b4d" strokeWidth="2" opacity=".8"/>
         )}
-        <path fill="url(#stone)" d="M665 441H862V463H715V473H665Z"/>
+        <path fill="url(#stone)" d="M665 441H847L893 443V453L912 455V463H715V473H665Z"/>
         <path fill="url(#stone)" d="M665 434H677V446H699V461H717V472H665Z"/>
         <path fill="none" stroke="#46baf8" strokeWidth="2" d="M662 447H699M662 461H719M662 472H716"/>
       </svg>

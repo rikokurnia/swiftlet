@@ -35,7 +35,6 @@
   .swiftlet #features h2 { transform-origin: center; transform: scaleX(1.11) }
   .swiftlet h1 { transform: scaleX(1.03); transform-origin: left }
   .swiftlet h1 span { display: inline-block; transform: scaleX(1.045); transform-origin: left }
-  .swiftlet .pitch p { font-size: 2.11cqw }
 }
 
 .swiftlet :is(a,summary,button):focus-visible {
