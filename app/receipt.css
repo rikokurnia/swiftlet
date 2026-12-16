@@ -1,0 +1,20 @@
+.receipt{min-height:100dvh;background:radial-gradient(ellipse at 50% 0,#d7edff,transparent 58%),#f4f8fc;color:#102949;font:15px/1.6 'Plus Jakarta Sans Variable',sans-serif;padding:clamp(16px,5vw,64px) 16px}
+.receipt :is(header,article,footer){max-width:570px;margin:auto}
+.receipt :is(header,footer),.receipt header a,.receipt nav{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.receipt header a{font-size:22px;letter-spacing:-1px;color:#102949}
+.receipt header span,.receipt small{font-size:12px;font-weight:650;color:#28679c}
+.receipt article{background:white;border-radius:26px;box-shadow:0 15px 50px #18375e12;padding:clamp(20px,5vw,38px);margin:28px auto;overflow-wrap:anywhere}
+.receipt h1{font-weight:750;letter-spacing:-.04em;font-size:clamp(29px,6vw,40px);line-height:1.25;margin:12px 0}
+.receipt p,.receipt li{margin:12px 0;color:#405978}
+.receipt a{color:#046ccd;font-weight:650}
+.receipt nav{margin:24px 0 18px;border-bottom:1px solid #deebf7}
+.receipt button,.receipt summary{cursor:pointer;font-weight:680}
+.receipt nav button{flex:1;padding:10px;color:#58728c;border-bottom:3px solid transparent}
+.receipt nav button[aria-pressed=true]{color:#0573de;border-color:currentColor}
+.receipt textarea,.receipt code{display:block;padding:14px;border-radius:14px;background:#f4f8fc;width:100%;margin:12px 0;font-size:14px}
+.receipt textarea{border:1px solid #ccdeee}
+.receipt .action{display:block;border-radius:16px;background:#0674e7;color:white;width:100%;text-align:center;padding:14px;margin:18px 0}
+.receipt button:disabled{opacity:.52;cursor:default}
+.receipt [role=alert]{color:#ab361a}
+.receipt details{margin-top:24px}
+.receipt ol{list-style:decimal;padding-left:20px}
