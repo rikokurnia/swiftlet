@@ -1,0 +1,31 @@
+.swiftlet {
+  #features h2 { font-size: 4.36cqw }
+  .methods { margin: 1.5cqw 3.4cqw 0 }
+  .methods svg {
+    width: 65%; position: absolute; left: 17.5%; top: 36%; height: 27%;
+    fill: none; stroke: #48ffff; stroke-width: 2;
+    filter: drop-shadow(0 0 2px #00ebff) drop-shadow(0 0 6px #00a2ff);
+  }
+  .methods use {
+    stroke: white; stroke-dasharray: 50 650; stroke-width: 3;
+    animation: transmit 4s linear infinite;
+  }
+  .method img {
+    width: 26cqw; margin: -4cqw auto -5.4cqw;
+    transition: transform .55s cubic-bezier(.2,.9,.34,1.4);
+  }
+  .method:nth-child(3) img { width: 25cqw; margin-bottom: -4.4cqw }
+  .method:hover img { transform: translateY(-4%) rotate(-3deg) }
+  .method h3 { font-size: 2.53cqw; font-weight: 735; letter-spacing: -.01em }
+}
+@keyframes transmit { to { stroke-dashoffset: -700 } }
+
+@media (max-width: 700px) {
+  .swiftlet {
+    #features h2 { font-size: 7.3cqw }
+    .methods { margin: 5cqw 0 0 }
+    .methods svg { top: 30%; height: 20% }
+    .method img, .method:nth-child(3) img { width: 33cqw; margin-bottom: -5cqw }
+    .method h3 { font-size: 4cqw; max-width: 7em; margin: auto; text-wrap: balance; line-height: 1.2 }
+  }
+}

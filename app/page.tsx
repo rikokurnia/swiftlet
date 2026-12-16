@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Features } from "./landing/features";
 import { Hero } from "./landing/hero";
 import "./landing/base.css";
 import { Navigation } from "./landing/navigation";
@@ -16,6 +17,7 @@ export default function Home() {
         <Navigation />
         <main>
           <Hero />
+          <Features />
         </main>
       </div>
     </div>
