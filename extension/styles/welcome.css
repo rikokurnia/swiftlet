@@ -1,6 +1,5 @@
 main.welcome{background:radial-gradient(ellipse at 55% 35%,#00359177,transparent 50%),linear-gradient(#030453,#000431 80%);padding:18px 0 24px;justify-content:space-between;overflow-y:auto;align-items:center;text-align:center}
-.welcome .brand{align-self:flex-start;margin-left:4%;gap:7px}
-.welcome .brand img{width:28px;background:linear-gradient(#17f4ff,#0063bc 70%);border-radius:7px;padding:4px;height:28px}
+.welcome .brand{align-self:flex-start;margin-left:4%}
 .pavilion{width:100%;overflow:clip;position:relative;aspect-ratio:4/3;font-size:4cqw;flex:none;animation:enter .65s both}
 .pavilion img,.pavilion svg,.pavilion b{position:absolute}
 .pavilion img{width:108%;left:-4%;top:11%;filter:drop-shadow(0 0 17px #008dff66)}
