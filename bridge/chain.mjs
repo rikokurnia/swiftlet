@@ -5,7 +5,7 @@ import {sender,hub,check,Fault} from './fiber.mjs'
 const owner=ccc.ClientPublicTestnet.open({urls:['https://testnet.ckb.dev/rpc']})
 export const client=owner.value
 const signer=new ccc.SignerCkbPrivateKey(client,'0x'+readFileSync('signer','utf8').trim())
-export const address=lock=>ccc.Address.fromScript(lock,client).toString()
+export const address=lock=>ccc.Address.fromScript({codeHash:lock.code_hash,hashType:lock.hash_type,args:lock.args},client).toString()
 export async function addresses(){
   return Promise.all([... [sender,hub].map(async rpc=>address((await rpc('node_info')).default_funding_lock_script)),signer.getRecommendedAddress()])
 }
