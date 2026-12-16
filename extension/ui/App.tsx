@@ -25,6 +25,9 @@ function routingLabel(message?:string){
   return payment?payment[2]+' · '+payment[1]+' CKB':message
 }
 export function App({panel=false}:{panel?:boolean}){
+  const [windowId,identify]=useState<number>()
+  const [pairError,report]=useState("")
+  useEffect(()=>{if(typeof chrome!=="undefined")void chrome.windows?.getCurrent().then(w=>identify(w.id))},[])
   const [address,setAddress]=useState('')
   useEffect(()=>{
     if(typeof chrome==='undefined'||!chrome.storage)return
@@ -34,26 +37,29 @@ export function App({panel=false}:{panel?:boolean}){
     return ()=>chrome.storage.onChanged.removeListener(sync)
   },[])
   async function pair(){
-    if(!chrome.storage) return
+    if(!chrome.storage) return report('Use the installed Chrome extension to pair.')
+    report("")
     const nonce=crypto.randomUUID()
-    await chrome.storage.local.set({pending:{nonce,at:Date.now()}})
+    try{await chrome.storage.local.set({pending:{nonce,at:Date.now()}})}
+    catch{return report('Unable to start pairing. Reopen the extension.')}
     window.open(origin+'/connect#'+chrome.runtime.id+'/'+nonce,'_blank','noopener')
   }
   return <Entry extension panel={panel}
     intro={start=><Welcome start={start} panel={panel}/>}
     personal={select=><Personal key={address} address={address} panel={panel} origin={origin}
+      error={pairError}
+      pin={!panel && windowId!=null ? <button aria-label="Open side panel" title="Open side panel" onClick={()=>chrome.sidePanel.open({windowId}).then(()=>window.close()).catch(()=>report("Unable to open side panel."))}><Icon name="panel"/></button> : undefined}
       connect={()=>void pair()} disconnect={()=>void chrome.storage.local.remove('address')}
       demo={()=>{void chrome.storage?.local.remove('pending');select('demo')}}/>}
-    demo={select=><Demo panel={panel} switchMode={()=>{localStorage.removeItem('handoff');select('personal')}}/>}
+    demo={select=><Demo windowId={windowId} panel={panel} switchMode={()=>{localStorage.removeItem('handoff');select('personal')}}/>}
   />
 }
 
-function Demo({panel,switchMode}:{panel:boolean,switchMode:()=>void}){
+function Demo({panel,switchMode,windowId}:{panel:boolean,switchMode:()=>void,windowId?:number}){
   const [wallet,setWallet]=useState<Status>()
   const [tab,select]=useState<Tab>('Chat')
   const [sheet,open]=useState('')
   const [notice,tell]=useState('')
-  const [windowId,identify]=useState<number>()
   const dialog=useRef<HTMLDialogElement>(null)
   const scroll=useRef<HTMLDivElement>(null)
   const timer=useRef(0)
@@ -88,7 +94,6 @@ function Demo({panel,switchMode}:{panel:boolean,switchMode:()=>void}){
     try{chat.prepare(state.items?review({items:state.items}):undefined)}catch{notify('Review expired.')}
   }
   useEffect(()=>{
-    if(typeof chrome!=='undefined')void chrome.windows?.getCurrent().then(w=>identify(w.id))
     restore()
     addEventListener('storage',restore)
     return ()=>removeEventListener('storage',restore)

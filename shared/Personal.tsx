@@ -10,12 +10,12 @@ type Review = {
 };
 
 type Props = {
- address:string; connect:()=>void; disconnect:()=>void; demo:()=>void;
+ pin?:React.ReactNode; address:string; connect:()=>void; disconnect:()=>void; demo:()=>void;
  prepare?:(to:string,amount:string)=>Promise<Review>;
  error?:string; origin?:string; panel?:boolean; initialDraft?:{to:string;amount:string;from:string};
 };
 
-export function Personal({address,connect,disconnect,demo,prepare,error,origin="",panel,initialDraft}:Props) {
+export function Personal({pin,address,connect,disconnect,demo,prepare,error,origin="",panel,initialDraft}:Props) {
  const [watch,view]=useState("");
  const [input,enter]=useState("");
  const [balance,setBalance]=useState<string>();
@@ -103,7 +103,7 @@ export function Personal({address,connect,disconnect,demo,prepare,error,origin="
  }
  return <main className={`sl-shell sl-personal ${extension?"sl-extension":""} ${panel?"panel":""}`}>
    <div className="sl-desk">
-    <div className="sl-bar"><Wordmark/>
+    <div className="sl-bar"><Wordmark/>{pin}
      {!account?<button className="sl-action" onClick={connect}>Connect wallet</button>:
      <details className="sl-menu"><summary>{short(account)} ▾</summary>
        {account&&<button onClick={()=>navigator.clipboard.writeText(account).then(()=>tell("Address copied."),()=>tell("Select the address to copy it."))}>Copy address</button>}
