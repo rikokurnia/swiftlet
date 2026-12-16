@@ -1,0 +1,8 @@
+bridge/
+ops/
+.qa/
+.env*
+AGENTS.md
+extension/unpacked/
+extension/out/
+extension/.next/
