@@ -1,0 +1,9 @@
+{
+  "name": "swiftlet-extension",
+  "private": true,
+  "scripts": {
+    "build": "next build --webpack && node package.mjs",
+    "test": "node --experimental-strip-types --test tests/*.mjs"
+  },
+  "type": "module"
+}
