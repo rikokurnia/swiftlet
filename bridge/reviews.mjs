@@ -33,7 +33,7 @@ export async function execute(owner,body,hold){
     total+=amount(item.amount_ckb)
     if(hold){
       const time=Date.parse(item.expires_at)-Date.now()
-      check(time>0 && time<=48*3600000,'Choose an expiry within 48 hours')
+      check(time>0 && time<=72*3600000,'Choose an expiry within 72 hours')
     }
   }
   const wallet=await status(owner)
