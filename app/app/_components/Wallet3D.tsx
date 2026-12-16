@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useRef, useState } from "react";
 import { computeAvailableBalance } from "../_lib/amount";
-import { explorerTxUrl, shortAddress } from "../_lib/api";
+import { explorerTxUrl } from "../_lib/api";
 import type { WalletStatus } from "../_lib/types";
 import {
   ChevronDownIcon,
@@ -36,7 +36,7 @@ export function Wallet3D({
   const cardRef = useRef<HTMLDivElement>(null);
   const [expandedMobile, setExpandedMobile] = useState(false);
 
-  const address = wallet?.address || wallet?.ckb_address;
+
   const computed = computeAvailableBalance(wallet ?? undefined);
   const displayAmount = hideBalance
     ? "••••"
@@ -135,16 +135,7 @@ export function Wallet3D({
         />
         <div className="sw-wallet-glint" aria-hidden="true" />
 
-        {address && (
-          <button
-            type="button"
-            className="sw-wallet-addr-chip sw-tabular"
-            title={`Copy ${address}`}
-            onClick={() => onCopyAddress(address)}
-          >
-            {shortAddress(address)}
-          </button>
-        )}
+        <span className="sw-wallet-addr-chip">Demo Vault</span>
 
         <Image
           src="/Swiftlet/wallet/03-leather-front.webp"
@@ -158,7 +149,7 @@ export function Wallet3D({
 
         <div className="sw-wallet-readout">
           <div className="sw-wallet-caption-row">
-            <span>Available balance</span>
+            <span>Shared demo funds</span>
             <button
               type="button"
               className="sw-eye-btn"

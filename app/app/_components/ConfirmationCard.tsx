@@ -251,6 +251,9 @@ export function ConfirmationCard({
       <div className="sw-review-divider" />
 
       <div className="sw-route-row">
+        <span>Funding source</span><strong>Shared Demo Vault</strong>
+      </div>
+      <div className="sw-route-row">
         <span>Route</span>
         <span className="sw-route-value">
           <span
