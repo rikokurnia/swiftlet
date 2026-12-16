@@ -61,6 +61,8 @@ try {
         if (!web)
           await p.getByText("Open Swiftlet", { exact: false }).first().click();
         if (!web || path === "/app") {
+          await p.getByRole("button",{name:/Try the demo/}).click();
+          await p.getByRole("button",{name:"Skip tour"}).click();
           await p.waitForTimeout(2300);
           const q = p.getByPlaceholder(/Ask Swiftlet/);
           await q.fill("Create a claim link for Jo for 100 CKB");
@@ -75,6 +77,11 @@ try {
             .first()
             .waitFor();
           console.log(path, "review displayed");
+        }
+        if(path==="/app"){
+          await p.getByRole("button",{name:/Demo Vault/}).click();
+          await p.getByText(/Switch to personal wallet/).click();
+          await p.getByRole("button",{name:"Skip tour"}).click();
         }
         if (path === "/connect" || path === "/app") {
           await p

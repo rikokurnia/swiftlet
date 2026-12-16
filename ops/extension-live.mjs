@@ -41,6 +41,8 @@ try {
     .getByText(/Open Swiftlet/)
     .first()
     .click();
+  await p.getByRole("button",{name:/Try the demo/}).click();
+  await btn("Skip tour").click();
   await p.locator(".funds b").filter({ hasText: /[0-9]/ }).waitFor();
   console.log("Vault", await p.locator(".funds b").textContent());
   await btn("Contacts").click();
@@ -84,7 +86,9 @@ try {
   await p.getByText(/No contacts/).waitFor();
   console.log("contacts synced, removal verified");
   await btn("Close").click();
-  await btn("Settings").click();
+  await p.getByRole("button",{name:/Demo Vault/}).click();
+  await btn("Switch to personal wallet").click();
+  await btn("Skip tour").click();
   const pair = c.waitForEvent("page", { timeout: 10000 });
   await btn("Connect wallet").click();
   const tab = await pair;
