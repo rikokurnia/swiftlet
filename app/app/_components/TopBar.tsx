@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import WalletButton from "../../WalletButton";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { explorerAddressUrl, shortAddress } from "../_lib/api";
@@ -97,6 +98,7 @@ export function TopBar({
       </div>
 
       <div className="sw-topbar-right">
+        <WalletButton/>
         <button
           type="button"
           className="sw-network-pill"
