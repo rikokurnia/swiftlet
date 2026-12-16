@@ -1,5 +1,5 @@
 .swiftlet {
-  footer { padding: 3.5cqw 4.4cqw; gap: 4cqw; font-size: 1.8cqw }
+  footer { padding: 3.5cqw 5.9cqw; gap: 3cqw; font-size: clamp(14px,1.4cqw,16px) }
   .network { margin-left: auto; padding-right: 3.4cqw; border-right: 1px solid var(--rule) }
 }
 
