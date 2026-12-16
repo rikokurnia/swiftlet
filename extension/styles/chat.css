@@ -1,0 +1,30 @@
+.thread,.records{padding:15px 5%}
+.message,.review,.processing,.records{animation:enter .32s both}
+.message{white-space:pre-wrap;line-height:1.4;margin-bottom:13px}
+.mine{width:fit-content;max-width:94%;border-radius:17px 17px 3px 17px;margin-left:auto;background:linear-gradient(150deg,#00aaff,#005ced 65%,#0340c9);padding:9px 14px;box-shadow:inset 1px 1px 2px #00eeff;font-weight:540}
+.processing{text-align:center;margin:5vh -6% 0}
+.processing h2{font-size:5.5cqw;margin:8px 0}
+.processing p{white-space:nowrap;text-overflow:ellipsis;overflow:hidden;padding:0 10%}
+.ready{display:flex;align-items:center;gap:10px;margin-bottom:11px;font-weight:540}
+.ready .fiber{width:48px;height:23px}
+section{border-radius:16px;padding:13px 16px;background:#001933ad;border-color:#0085bf;margin-bottom:9px}
+.review section{padding-bottom:0}
+.recipient{margin:12px 0 5px}
+.recipient div{flex:1}
+.recipient b{font-size:5cqw;max-width:52%}
+.avatar{width:39px;height:39px;display:grid;place-items:center;background:linear-gradient(135deg,#00baff,#004adb 72%);border-radius:50%;box-shadow:inset 1px 1px 3px #71eeff;font-size:14px;font-weight:660}
+details{font-size:12px;cursor:pointer;margin:5px 0}
+.route{border-top:1px solid #23517a;padding:11px 0 14px;font-weight:530;font-size:14px}
+.cancel{color:var(--muted);width:100%;height:40px}
+.records .row,.records p,.records small,.fields,.contact{margin:9px 0}
+.records section .text,.thread .text{margin:4px 0}
+.records a{display:block}
+dialog{width:min(94%,430px);max-height:86dvh;overflow:auto;overflow-wrap:anywhere;color:white;background:#031c39;border:1px solid #2674a5;border-radius:20px;padding:18px;animation:enter .3s both}
+dialog::backdrop{background:#000b20bb;backdrop-filter:blur(5px)}
+dialog p,.fields{margin-top:15px}
+.fields{display:grid;gap:12px}
+.fields input{padding:10px;border-radius:10px;background:#122e50;border:1px solid #356086}
+.contact{border-bottom:1px solid #1a4066;padding:8px 0}
+.contact button:first-child{display:block;text-align:left}
+.notice{position:absolute;bottom:144px;align-self:center;max-width:92%;background:#103968;padding:10px 16px;border-radius:12px;font-size:13px;box-shadow:0 4px 15px #0006;animation:enter .25s both;z-index:5}
+@media(max-height:520px){.notice{bottom:115px}}
