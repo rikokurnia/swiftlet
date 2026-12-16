@@ -6,7 +6,9 @@
   "minimum_chrome_version": "116",
   "action": {"default_popup": "index.html", "default_title": "Swiftlet"},
   "side_panel": {"default_path": "panel.html"},
-  "permissions": ["sidePanel"],
+  "permissions": ["sidePanel","storage"],
+  "background":{"service_worker":"wallet.js"},
+  "externally_connectable":{"matches":["https://swiftlet.vercel.app/*"]},
   "host_permissions": ["https://swiftlet.vercel.app/*"],
   "icons": {"16":"16.png","32":"32.png","48":"48.png","128":"128.png"},
   "content_security_policy": {
