@@ -18,6 +18,7 @@ export async function direct(owner,{recipient_label,amount_ckb,route,destination
     expected=target.payment_hash
     check(amount(target.amount_ckb)===n,'Invoice amount changed')
     check(!one('SELECT id FROM claims WHERE payment_hash=?',expected),'Cannot pay a hold invoice directly')
+    check(!one("SELECT id FROM direct_payments WHERE fiber_payment_hash=? AND status!='FAILED'",expected),'Invoice already submitted')
     params={invoice}
   }
   run(`INSERT INTO direct_payments VALUES(?,?,?,?,?,?,?,?,?,'SENDING',?)`,

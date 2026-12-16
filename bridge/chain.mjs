@@ -18,6 +18,7 @@ export async function destination(value,n){
 }
 export async function prepare(to,n){
   const lock=await destination(to,n)
+  check(lock.codeHash!==(await client.getKnownScript(ccc.KnownScript.AlwaysSuccess)).codeHash,'Unsafe recipient lock')
   const tx=ccc.Transaction.from({outputs:[{capacity:n,lock}],outputsData:['0x']})
   await tx.completeInputsByCapacity(signer)
   await tx.completeFeeBy(signer)

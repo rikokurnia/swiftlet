@@ -14,7 +14,15 @@ export async function lock(owner,item){
   run(`INSERT INTO claims(id,owner,recipient_label,memo,amount_ckb,payment_hash,preimage_encrypted,
     fiber_invoice,status,expires_at,created_at) VALUES(?,?,?,?,?,?,?,?,'LOCKING',?,?)`,
     id,owner,recipient_label,memo||null,amount_ckb,hash,encrypted,invoice_address,expires_at,now())
-  await sender('send_payment',{invoice:invoice_address,tlc_expiry_limit:hex(604800000)})
+  try{
+    await sender('send_payment',{invoice:invoice_address,tlc_expiry_limit:hex(604800000)})
+  }catch(e){
+    if(e.code===422 && (await invoice(hash)).status==='Open'){
+      await hub('cancel_invoice',{payment_hash:hash})
+      transition(id,'LOCKING','FAILED')
+    }
+    throw e
+  }
   return until(()=>observeLock(claim(id)))
 }
 

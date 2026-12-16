@@ -1,5 +1,5 @@
 import {z} from 'zod'
-import {one,run,uid,now} from './db.mjs'
+import {all,one,run,uid,now} from './db.mjs'
 import {check,amount} from './fiber.mjs'
 import {status} from './wallet.mjs'
 import {lock} from './holds.mjs'
@@ -36,6 +36,13 @@ export async function execute(owner,body,hold){
       check(time>0 && time<=72*3600000,'Choose an expiry within 72 hours')
     }
   }
+  // This public testnet demo spends from a shared vault. Bound cumulative exposure
+  // even when a client rotates its anonymous browser session.
+  const since=new Date(Date.now()-86400000).toISOString()
+  const reserved=all(`SELECT amount_ckb FROM claims WHERE status NOT IN ('REFUNDED','FAILED') AND (created_at>=? OR status IN ('HELD','LOCKING','CLAIMING'))
+      UNION ALL SELECT amount_ckb FROM direct_payments WHERE status!='FAILED' AND created_at>=?`,since,since)
+    .reduce((sum,row)=>sum+amount(row.amount_ckb),0n)
+  check(reserved+total<=amount('1000'),'Shared demo limit of 1,000 CKB per rolling day reached',429)
   const wallet=await status(owner)
   check(wallet.node_info.open_channel_count,'Waiting for a funded channel',409)
   check(total<=amount(wallet.available_balance_ckb),'Insufficient channel balance',409)
