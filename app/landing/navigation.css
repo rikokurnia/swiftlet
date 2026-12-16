@@ -1,11 +1,20 @@
 .swiftlet {
-  header { padding: 1.35cqw 2.8cqw 1.35cqw 4.3cqw }
-  .brand { font-size: 2.87cqw; gap: .47em }
+  header { padding: 16px 5.9cqw }
+  @media (min-width: 701px) {
+    header { position: sticky; top: 0; z-index: 20 }
+    header::before {
+      content: ""; position: absolute; inset: 0 auto 0 50%; width: 100vw;
+      transform: translateX(-50%); z-index: -1;
+      background: #001632b3; backdrop-filter: blur(18px);
+      border-bottom: 1px solid #a0eaff16;
+    }
+  }
+  .brand { font-size: clamp(22px,2.4cqw,28px); gap: .47em }
   .brand img { width: 1em }
-  nav { gap: 4.4cqw; font-size: 1.94cqw }
+  nav { gap: 3.35cqw; font-size: clamp(14px,1.42cqw,16px) }
   :is(nav,footer) a { transition: color .2s }
   :is(nav,footer) a:hover { color: var(--aqua) }
-  header .pill { font-size: 1.64cqw; width: 15.9cqw; height: 3.6cqw }
+  header .pill { font-size: 15px; width: clamp(132px,13cqw,150px); height: 44px }
 }
 
 @media (max-width: 700px) {
