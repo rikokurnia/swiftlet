@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Wordmark } from "./Entry";
+import { ExplorerButton } from "./ExplorerButton";
 import { explorer, faucet, looksLikePudge, short, shannons } from "./pudge";
 
 type Review = {
@@ -357,13 +358,7 @@ export function Personal({
             ) : receipt ? (
               <>
                 <h1>Transfer submitted</h1>
-                <a
-                  href={explorer + "/transaction/" + receipt}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Track in Explorer ↗
-                </a>
+                <ExplorerButton hash={receipt} />
                 <button
                   disabled={busy}
                   onClick={() => {

@@ -4,7 +4,8 @@ import { useParams } from "next/navigation";
 import { Receipt } from "../../Receipt";
 import WalletButton from "../../WalletButton";
 import type { ClaimRecord } from "../../app/_lib/types";
-import { explorerTxUrl } from "../../app/_lib/api";
+import { ExplorerButton } from "../../../shared/ExplorerButton";
+import { onChainHash } from "../../../shared/transaction";
 
 type Claim = ClaimRecord & {
   invoice_status: string;
@@ -180,15 +181,7 @@ export default function Page() {
           {row.status === "CLAIMING" && (
             <p>Confirming payout. This page updates automatically.</p>
           )}
-          {row.claim_mode === "L1" && row.settlement_tx_hash && (
-            <a
-              href={explorerTxUrl(row.settlement_tx_hash)}
-              target="_blank"
-              rel="noreferrer"
-            >
-              Track Pudge transaction ↗
-            </a>
-          )}
+          <ExplorerButton hash={onChainHash(row)} primary />
           <details open={!!row.preimage}>
             <summary>Fiber proof</summary>
             <p>

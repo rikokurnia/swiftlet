@@ -391,9 +391,7 @@ export function claimUrlFor(id: string): string {
   return `https://swiftlet.vercel.app/claim/${encodeURIComponent(id)}`;
 }
 
-export function explorerTxUrl(txHash: string): string {
-  return `https://pudge.explorer.nervos.org/transaction/${encodeURIComponent(txHash)}`;
-}
+export { explorerTxUrl } from "../../../shared/transaction";
 
 export function explorerAddressUrl(address: string): string {
   return `https://pudge.explorer.nervos.org/address/${encodeURIComponent(address)}`;
