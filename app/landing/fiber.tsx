@@ -14,7 +14,7 @@ function strand(t: number, offset: number, end: boolean) {
     [338, 138 - 9*s, -.18], [441, 98 + b - 12*s, 0], [530, 100 + a, -.2],
     [730, 52, 0],
   ] : [
-    [-700, 130, 0], [-65, 84 - 41*s, .08],
+    [-700, 130, 0], [-65, 120 - 23*s, .08],
     [155, 164 + 13*s + a, -.05], [345, 152 - 33*s + b, 0],
     [575, 154 + a, -.12 - .14*s], [768, 163 + 26*s + b, -.02],
     [984, 81 - 42*s, -.17], [1650, 120, 0],
@@ -98,8 +98,8 @@ export function Fiber({ end = false }) {
     let frame = 0;
     let last = 0;
     function tick(time: number) {
-      if (time - last >= 1000 / 36) {
-        paint(ctx!, time / 1300, end);
+      if (time - last >= 1000 / 60) {
+        paint(ctx!, time / 1650, end);
         last = time;
       }
       frame = requestAnimationFrame(tick);
