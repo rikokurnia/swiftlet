@@ -9,6 +9,7 @@ export function Card({review,confirm,cancel,edit}:{review:Review,confirm:()=>voi
     <section>
       <div className="row"><h2>Review {kind==='lock'?'claim link':kind==='refund'?'refund':'payment'}</h2>
         {edit&&<button className="text" onClick={edit}>Edit</button>}</div>
+      <small>Funding source · Shared Demo Vault</small>
       {items.map((item,i)=><div className="item" key={i}>
         <div className="row recipient">
           <span className="avatar">{item.recipient_label.split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase()}</span>
