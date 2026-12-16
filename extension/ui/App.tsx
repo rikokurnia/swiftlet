@@ -12,6 +12,9 @@ import {Fiber} from './Fiber'
 import {Card} from './Card'
 
 declare const chrome:{
+  runtime:{id:string},
+  storage:{local:{get:(k:string)=>Promise<{address?:string}>,set:(data:unknown)=>Promise<void>,remove:(k:string)=>Promise<void>},
+    onChanged:{addListener:(fn:()=>void)=>void,removeListener:(fn:()=>void)=>void}},
   windows:{getCurrent:()=>Promise<{id:number}>},
   sidePanel:{open:(options:{windowId:number})=>Promise<void>}
 }
@@ -20,6 +23,20 @@ function routingLabel(message?:string){
   return payment?payment[2]+' · '+payment[1]+' CKB':message
 }
 export function App({panel=false}:{panel?:boolean}){
+  const [address,setAddress]=useState('')
+  useEffect(()=>{
+    if(typeof chrome==='undefined'||!chrome.storage)return
+    const sync=()=>{void chrome.storage.local.get('address').then(x=>setAddress(x.address||''))}
+    sync()
+    chrome.storage.onChanged.addListener(sync)
+    return ()=>chrome.storage.onChanged.removeListener(sync)
+  },[])
+  async function pair(){
+    if(address)return chrome.storage.local.remove('address')
+    const nonce=crypto.randomUUID()
+    await chrome.storage.local.set({pending:{nonce,at:Date.now()}})
+    window.open(origin+'/connect#'+chrome.runtime.id+'/'+nonce,'_blank','noopener')
+  }
   const [started,start]=useState(false)
   const [wallet,setWallet]=useState<Status>()
   const [tab,select]=useState<Tab>('Chat')
@@ -146,6 +163,9 @@ export function App({panel=false}:{panel?:boolean}){
       {sheet==='Contacts'?<Contacts select={name=>{open('');change(draft?draft+' '+name:'Send to '+name+' ')}}/>:
       <div className="fields">
         <p>CKB · Pudge Testnet</p>
+        <button className="primary" onClick={pair}>{address?'Disconnect '+address.slice(0,9)+'…':'Connect wallet'}</button>
+        {address&&<button className="text" onClick={()=>copy(address)}>Copy connected address</button>}
+        <b>Fiber vault</b>
         <small>{wallet?.address||wallet?.ckb_address||(wallet?'Swiftlet vault':'Wallet disconnected')}</small>
         <a href={origin+'/app'} target="_blank" rel="noreferrer">Open Swiftlet wallet ↗</a>
         <button className="primary" onClick={()=>{open('');void refresh(true)}}>Refresh connection</button>

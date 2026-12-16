@@ -15,6 +15,6 @@ export function Welcome({start,panel}:{start:()=>void,panel:boolean}){
     </div>
     <div><h1>Send CKB <span>with AI.</span></h1>
     <p>Chat in any language.<br/>Review before you pay.</p></div>
-    <button className="primary" onClick={start}>Connect wallet <Icon name="arrow" size={26}/></button>
+    <button className="primary" onClick={start}>Open Swiftlet <Icon name="arrow" size={26}/></button>
   </main>
 }
