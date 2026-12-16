@@ -28,7 +28,7 @@ StartLimitIntervalSec=120
 [Service]
 WorkingDirectory=%h/$name
 UMask=0077
-Environment=RUST_LOG=warn TMPDIR=%h
+Environment=RUST_LOG=warn TMPDIR=%h FIBER_AUTO_ACCEPT_CHANNEL_CKB_FUNDING_AMOUNT=0
 EnvironmentFile=-%h/$name/password
 ExecStart=$exec_line
 Restart=on-failure
