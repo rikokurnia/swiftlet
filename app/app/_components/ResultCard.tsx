@@ -188,60 +188,60 @@ export function ResultCard({ result, onCopy, onCancelClaim }: ResultCardProps) {
 
       {(fiberHash || l1Hash || result.preimage) && (
         <div className="sw-receipt-actions">
-        <ExplorerButton hash={l1Hash} />
-        <details className="sw-proof-drawer">
-          <summary>Inspect proof</summary>
-          <div className="sw-proof-grid">
-            {fiberHash && (
-              <div className="sw-proof-row">
-                <span style={{ flexShrink: 0 }}>Payment hash</span>
-                <code className="sw-tabular" title={fiberHash}>
-                  {shortHash(fiberHash)}
-                </code>
-                <button
-                  type="button"
-                  className="sw-btn-mini"
-                  onClick={() =>
-                    handleCopy("hash", fiberHash, "Payment hash copied")
-                  }
-                >
-                  {copiedId === "hash" ? <CheckIcon size={12} /> : <CopyIcon size={12} />}
-                </button>
-              </div>
-            )}
-            {result.preimage && (
-              <div className="sw-proof-row">
-                <span style={{ flexShrink: 0 }}>Preimage</span>
-                <code className="sw-tabular" title={result.preimage}>
-                  {shortHash(result.preimage)}
-                </code>
-                <button
-                  type="button"
-                  className="sw-btn-mini"
-                  onClick={() =>
-                    handleCopy("preimage", result.preimage!, "Preimage copied")
-                  }
-                >
-                  {copiedId === "preimage" ? <CheckIcon size={12} /> : <CopyIcon size={12} />}
-                </button>
-              </div>
-            )}
-            {l1Hash && (
-              <div className="sw-proof-row">
-                <span style={{ flexShrink: 0 }}>CKB L1 TX</span>
-                <a
-                  href={explorerTxUrl(l1Hash)}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="sw-btn-mini"
-                >
-                  <span className="sw-tabular">{shortHash(l1Hash)}</span>
-                  <ExternalArrowIcon size={12} />
-                </a>
-              </div>
-            )}
-          </div>
-        </details>
+          <ExplorerButton hash={l1Hash} />
+          <details className="sw-proof-drawer">
+            <summary>Inspect proof</summary>
+            <div className="sw-proof-grid">
+              {fiberHash && (
+                <div className="sw-proof-row">
+                  <span style={{ flexShrink: 0 }}>Payment hash</span>
+                  <code className="sw-tabular" title={fiberHash}>
+                    {shortHash(fiberHash)}
+                  </code>
+                  <button
+                    type="button"
+                    className="sw-btn-mini"
+                    onClick={() =>
+                      handleCopy("hash", fiberHash, "Payment hash copied")
+                    }
+                  >
+                    {copiedId === "hash" ? <CheckIcon size={12} /> : <CopyIcon size={12} />}
+                  </button>
+                </div>
+              )}
+              {result.preimage && (
+                <div className="sw-proof-row">
+                  <span style={{ flexShrink: 0 }}>Preimage</span>
+                  <code className="sw-tabular" title={result.preimage}>
+                    {shortHash(result.preimage)}
+                  </code>
+                  <button
+                    type="button"
+                    className="sw-btn-mini"
+                    onClick={() =>
+                      handleCopy("preimage", result.preimage!, "Preimage copied")
+                    }
+                  >
+                    {copiedId === "preimage" ? <CheckIcon size={12} /> : <CopyIcon size={12} />}
+                  </button>
+                </div>
+              )}
+              {l1Hash && (
+                <div className="sw-proof-row">
+                  <span style={{ flexShrink: 0 }}>CKB L1 TX</span>
+                  <a
+                    href={explorerTxUrl(l1Hash)}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="sw-btn-mini"
+                  >
+                    <span className="sw-tabular">{shortHash(l1Hash)}</span>
+                    <ExternalArrowIcon size={12} />
+                  </a>
+                </div>
+              )}
+            </div>
+          </details>
         </div>
       )}
     </section>

@@ -58,7 +58,7 @@ export function ActivityView({
       const kind = classifyActivity(item);
       if (filter !== "all" && kind !== filter) return false;
       if (q) {
-        const hay = `${item.recipient_label} ${item.memo ?? ""} ${item.status} ${item.route ?? ""} ${item.payment_hash ?? ""} ${item.l1_tx_hash ?? ""}`.toLowerCase();
+        const hay = `${item.recipient_label} ${item.memo ?? ""} ${item.status} ${item.route ?? ""} ${item.payment_hash ?? ""} ${onChainHash(item) ?? ""}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -223,60 +223,60 @@ export function ActivityView({
 
                 {(paymentHash || l1Hash || item.preimage) && (
                   <div className="sw-receipt-actions">
-                  <ExplorerButton hash={l1Hash} />
-                  <details className="sw-proof-drawer">
-                    <summary>Inspect proof</summary>
-                    <div className="sw-proof-grid">
-                      {paymentHash && (
-                        <div className="sw-proof-row">
-                          <span>payment_hash</span>
-                          <code className="sw-tabular" title={paymentHash}>
-                            {shortHash(paymentHash)}
-                          </code>
-                          <button
-                            type="button"
-                            className="sw-btn-mini"
-                            onClick={() =>
-                              onCopy(paymentHash, "Payment hash copied")
-                            }
-                          >
-                            <CopyIcon size={12} />
-                          </button>
-                        </div>
-                      )}
-                      {item.preimage && (
-                        <div className="sw-proof-row">
-                          <span>preimage (sha256 verified)</span>
-                          <code className="sw-tabular" title={item.preimage}>
-                            {shortHash(item.preimage)}
-                          </code>
-                          <button
-                            type="button"
-                            className="sw-btn-mini"
-                            onClick={() =>
-                              onCopy(item.preimage!, "Preimage copied")
-                            }
-                          >
-                            <CopyIcon size={12} />
-                          </button>
-                        </div>
-                      )}
-                      {l1Hash && (
-                        <div className="sw-proof-row">
-                          <span>Pudge L1 TX</span>
-                          <a
-                            href={explorerTxUrl(l1Hash)}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="sw-btn-mini"
-                          >
-                            <span className="sw-tabular">{shortHash(l1Hash)}</span>
-                            <ExternalArrowIcon size={12} />
-                          </a>
-                        </div>
-                      )}
-                    </div>
-                  </details>
+                    <ExplorerButton hash={l1Hash} />
+                    <details className="sw-proof-drawer">
+                      <summary>Inspect proof</summary>
+                      <div className="sw-proof-grid">
+                        {paymentHash && (
+                          <div className="sw-proof-row">
+                            <span>payment_hash</span>
+                            <code className="sw-tabular" title={paymentHash}>
+                              {shortHash(paymentHash)}
+                            </code>
+                            <button
+                              type="button"
+                              className="sw-btn-mini"
+                              onClick={() =>
+                                onCopy(paymentHash, "Payment hash copied")
+                              }
+                            >
+                              <CopyIcon size={12} />
+                            </button>
+                          </div>
+                        )}
+                        {item.preimage && (
+                          <div className="sw-proof-row">
+                            <span>preimage (sha256 verified)</span>
+                            <code className="sw-tabular" title={item.preimage}>
+                              {shortHash(item.preimage)}
+                            </code>
+                            <button
+                              type="button"
+                              className="sw-btn-mini"
+                              onClick={() =>
+                                onCopy(item.preimage!, "Preimage copied")
+                              }
+                            >
+                              <CopyIcon size={12} />
+                            </button>
+                          </div>
+                        )}
+                        {l1Hash && (
+                          <div className="sw-proof-row">
+                            <span>Pudge L1 TX</span>
+                            <a
+                              href={explorerTxUrl(l1Hash)}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="sw-btn-mini"
+                            >
+                              <span className="sw-tabular">{shortHash(l1Hash)}</span>
+                              <ExternalArrowIcon size={12} />
+                            </a>
+                          </div>
+                        )}
+                      </div>
+                    </details>
                   </div>
                 )}
               </article>
