@@ -34,6 +34,7 @@ export function ClaimShell({
       <div className="claim-stage">
         <article>
           <div className="claim-art" aria-hidden="true">
+            <Fiber />
             <img
               src="/Swiftlet/landing/claim-link.webp"
               alt=""

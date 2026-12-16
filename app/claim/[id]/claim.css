@@ -30,7 +30,7 @@
 .claim-ocean .fiber {
   top: 47%;
   left: 50%;
-  width: max(100%, 810px);
+  width: max(106%, 810px);
   height: clamp(240px, 26vw, 500px);
   transform: translate(-50%, -58%) rotate(-5deg);
   opacity: 0.72;
@@ -107,6 +107,9 @@
   max-width: none;
   position: absolute;
   filter: drop-shadow(0 6px 13px #009aff44);
+}
+.claim-art .fiber {
+  display: none;
 }
 .claim-art span {
   position: absolute;
@@ -439,7 +442,7 @@
   font-size: 14px;
   color: #ffb7ad;
 }
-@media (max-height: 790px), (max-width: 500px) {
+@media (max-height: 830px), (max-width: 500px) {
   .claim-stage {
     padding-top: 0;
     padding-bottom: 18px;
@@ -461,10 +464,6 @@
   .claim-form nav {
     margin: 12px 0 7px;
   }
-  .claim-input textarea {
-    font-size: 16px;
-    line-height: 1.35;
-  }
   .claim-proof {
     margin-top: 16px;
   }
@@ -473,6 +472,26 @@
   }
   .sl-claim footer {
     padding: 14px 4px 0;
+  }
+}
+@media (max-width: 660px) {
+  .claim-ocean .fiber {
+    display: none;
+  }
+  .claim-art .fiber {
+    display: block;
+    width: min(78vw, 410px);
+    max-width: none;
+    height: 100px;
+    top: 50%;
+    transform: translateY(-66%);
+    mask-image: linear-gradient(to right, transparent, #000 20%, transparent 46% 54%, #000 80%, transparent);
+    opacity: .63;
+  }
+  .claim-input textarea {
+    font-size: 16px;
+    line-height: 1.35;
+    min-height: 7.2em;
   }
 }
 @media (max-width: 380px) {
