@@ -3,6 +3,8 @@
 import { useMemo, useState } from "react";
 import { formatCkbAmount, formatRelativeTimestamp } from "../_lib/amount";
 import { explorerTxUrl, shortHash } from "../_lib/api";
+import { ExplorerButton } from "../../../shared/ExplorerButton";
+import { onChainHash } from "../../../shared/transaction";
 import type { ActivityRecord } from "../_lib/types";
 import {
   ActivityIcon,
@@ -150,11 +152,7 @@ export function ActivityView({
             const kind = classifyActivity(item);
             const positive = kind === "refund" || item.direction === "in";
             const paymentHash = item.fiber_payment_hash || item.payment_hash;
-            const l1Hash =
-              item.l1_tx_hash ||
-              (item.settlement_tx_hash?.startsWith("0x")
-                ? item.settlement_tx_hash
-                : undefined);
+            const l1Hash = onChainHash(item);
             const highlighted = focusedActivityId === item.id;
 
             return (
@@ -224,8 +222,10 @@ export function ActivityView({
                 </div>
 
                 {(paymentHash || l1Hash || item.preimage) && (
-                  <details className="sw-proof-drawer" style={{ marginTop: 0 }}>
-                    <summary>Inspect payment hash &amp; explorer proof</summary>
+                  <div className="sw-receipt-actions">
+                  <ExplorerButton hash={l1Hash} />
+                  <details className="sw-proof-drawer">
+                    <summary>Inspect proof</summary>
                     <div className="sw-proof-grid">
                       {paymentHash && (
                         <div className="sw-proof-row">
@@ -277,6 +277,7 @@ export function ActivityView({
                       )}
                     </div>
                   </details>
+                  </div>
                 )}
               </article>
             );

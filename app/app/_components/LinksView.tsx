@@ -8,11 +8,12 @@ import {
 } from "../_lib/amount";
 import {
   claimUrlFor,
-  explorerTxUrl,
   isClaimActive,
   shortHash,
 } from "../_lib/api";
 import type { ClaimRecord } from "../_lib/types";
+import { ExplorerButton } from "../../../shared/ExplorerButton";
+import { onChainHash } from "../../../shared/transaction";
 import {
   CheckIcon,
   ClockIcon,
@@ -342,18 +343,7 @@ export function LinksView({
                     </>
                   )}
 
-                  {claim.settlement_tx_hash &&
-                    claim.settlement_tx_hash.startsWith("0x") && (
-                      <a
-                        href={explorerTxUrl(claim.settlement_tx_hash)}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="sw-btn-mini"
-                      >
-                        <span>Explorer TX</span>
-                        <ExternalArrowIcon size={12} />
-                      </a>
-                    )}
+                  <ExplorerButton hash={onChainHash(claim)} />
                 </div>
 
                 {(claim.payment_hash || claim.preimage) && (
