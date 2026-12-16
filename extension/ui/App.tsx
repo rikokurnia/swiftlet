@@ -7,6 +7,8 @@ import {Wallet} from './Wallet'
 import {Quick,Dock,Composer,type Tab} from './Dock'
 import {Contacts} from './Contacts'
 import {Records} from './Records'
+import {Entry} from '../../shared/Entry'
+import {Personal} from '../../shared/Personal'
 import {Icon} from './Icon'
 import {Fiber} from './Fiber'
 import {Card} from './Card'
@@ -32,12 +34,21 @@ export function App({panel=false}:{panel?:boolean}){
     return ()=>chrome.storage.onChanged.removeListener(sync)
   },[])
   async function pair(){
-    if(address)return chrome.storage.local.remove('address')
+    if(!chrome.storage) return
     const nonce=crypto.randomUUID()
     await chrome.storage.local.set({pending:{nonce,at:Date.now()}})
     window.open(origin+'/connect#'+chrome.runtime.id+'/'+nonce,'_blank','noopener')
   }
-  const [started,start]=useState(false)
+  return <Entry extension panel={panel}
+    intro={start=><Welcome start={start} panel={panel}/>}
+    personal={select=><Personal key={address} address={address} panel={panel} origin={origin}
+      connect={()=>void pair()} disconnect={()=>void chrome.storage.local.remove('address')}
+      demo={()=>{void chrome.storage?.local.remove('pending');select('demo')}}/>}
+    demo={select=><Demo panel={panel} switchMode={()=>{localStorage.removeItem('handoff');select('personal')}}/>}
+  />
+}
+
+function Demo({panel,switchMode}:{panel:boolean,switchMode:()=>void}){
   const [wallet,setWallet]=useState<Status>()
   const [tab,select]=useState<Tab>('Chat')
   const [sheet,open]=useState('')
@@ -66,16 +77,11 @@ export function App({panel=false}:{panel?:boolean}){
   }
   const chat=useChat(refresh)
   const {messages,pending,busy,draft,change}=chat
-  function connect(){
-    localStorage.started='yes'
-    start(true)
-  }
   function restore(){
     if(!panel||!localStorage.handoff)return
     const state=JSON.parse(localStorage.handoff)
     localStorage.removeItem('handoff')
     if(Date.now()-state.time>15000)return
-    start(true)
     select(state.tab)
     chat.set(state.messages)
     change(state.draft)
@@ -83,19 +89,17 @@ export function App({panel=false}:{panel?:boolean}){
   }
   useEffect(()=>{
     if(typeof chrome!=='undefined')void chrome.windows?.getCurrent().then(w=>identify(w.id))
-    start(!!localStorage.started)
     restore()
     addEventListener('storage',restore)
     return ()=>removeEventListener('storage',restore)
   },[])
   useEffect(()=>{
-    if(!started)return
     const sync=()=>{if(!document.hidden)void refresh()}
     void refresh(tab==='Chat')
     const interval=setInterval(sync,30000)
     addEventListener('focus',sync)
     return ()=>{clearInterval(interval);removeEventListener('focus',sync)}
-  },[started,tab])
+  },[tab])
   useEffect(()=>{
     if(sheet)dialog.current?.showModal()
     else dialog.current?.close()
@@ -132,15 +136,14 @@ export function App({panel=false}:{panel?:boolean}){
   const claims=list(wallet?.claims?.length?wallet.claims:wallet?.active_claims)
   const activity=list(wallet?.activity?.length?wallet.activity:[...list(wallet?.direct_payments),...claims])
   const home=tab==='Chat'&&!messages.length&&!pending&&!busy
-  if(!started)return <Welcome start={connect} panel={panel}/>
   return <main className={panel?'panel':''}>
     <header>
       {tab==='Chat'&&!home&&!busy&&!pending&&<button aria-label="New chat" onClick={()=>{chat.set([]);change('');localStorage.removeItem('sessionId')}}><Icon name="back"/></button>}
-      <Brand/><span><i/>Pudge</span>
+      <Brand/><button className="demo-account" disabled={!!busy} onClick={()=>open('Settings')}>Demo Vault ▾</button>
       {!panel&&<button title="Pin to Side Panel" aria-label="Pin to Side Panel" onClick={pin} disabled={!!busy}><Icon name="panel"/></button>}
-      <button aria-label="Settings" onClick={()=>open('Settings')}><Icon name="gear"/></button>
+      <span><i/>Pudge</span>
     </header>
-    <Wallet data={wallet} small={!home} copy={copy} connect={()=>open('Settings')}/>
+    <Wallet data={wallet} small={!home}/>
     <div className="scroll" ref={scroll}>
       {home?<div className="home"><Fiber/><h1>How can I help you pay?</h1><Quick choose={choose}/></div>:
       tab==='Chat'?<div className="thread">
@@ -163,10 +166,9 @@ export function App({panel=false}:{panel?:boolean}){
       {sheet==='Contacts'?<Contacts select={name=>{open('');change(draft?draft+' '+name:'Send to '+name+' ')}}/>:
       <div className="fields">
         <p>CKB · Pudge Testnet</p>
-        <button className="primary" onClick={pair}>{address?'Disconnect '+address.slice(0,9)+'…':'Connect wallet'}</button>
-        {address&&<button className="text" onClick={()=>copy(address)}>Copy connected address</button>}
-        <b>Fiber vault</b>
-        <small>{wallet?.address||wallet?.ckb_address||(wallet?'Swiftlet vault':'Wallet disconnected')}</small>
+        <b>Shared Demo Vault</b>
+        <small>Test funds are shared. The rolling daily limit is 1,000 CKB across all users.</small>
+        <button className="primary" onClick={switchMode} disabled={!!busy}>Switch to personal wallet</button>
         <a href={origin+'/app'} target="_blank" rel="noreferrer">Open Swiftlet wallet ↗</a>
         <button className="primary" onClick={()=>{open('');void refresh(true)}}>Refresh connection</button>
       </div>}

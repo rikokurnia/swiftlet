@@ -18,6 +18,8 @@ header{padding:0 4.5%;height:55px;flex:none;gap:4%}
 header .brand{margin-right:auto}
 header span{font-size:13px;font-weight:560}
 header button{width:24px;height:34px}
+header .demo-account{width:auto;border:1px solid #286395;border-radius:20px;font-size:12px;padding:0 9px;white-space:nowrap}
+@media(max-width:365px){header .brand{font-size:17px;gap:5px}header{gap:2%}header span{font-size:11px}}
 i{display:inline-block;width:7px;height:7px;background:#00ffda;border-radius:100%;margin-right:6px}
 h1,h2,h3{letter-spacing:-.035em}
 h2{font-size:20px}
