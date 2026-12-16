@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { Fiber } from "./fiber";
-import { Launch, repository } from "./navigation";
+import { Launch } from "./navigation";
 import "./hero.css";
 
 function Wallet() {
@@ -42,7 +42,7 @@ export function Hero() {
       <p>Pay an invoice, send to a contact,<br/>or share a claim link. In any language.</p>
       <div className="actions flex">
         <Launch arrow={false}/>
-        <a className="pill extension" href={`${repository}/releases`}>
+        <a className="pill extension" href="/Swiftlet.zip" download="Swiftlet.zip" aria-label="Get extension (Chrome ZIP download)">
           <span aria-hidden className="chrome-icon"/>Get extension
         </a>
       </div>
