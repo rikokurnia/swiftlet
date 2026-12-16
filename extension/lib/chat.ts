@@ -1,10 +1,11 @@
 import {useRef,useState} from 'react'
 import {api,linkFor,type RecordItem} from './api'
 import {review,endpoint,type Review} from './review'
+import {onChainHash} from '../../shared/transaction'
 
-export type Message={mine?:boolean,text:string,links?:string[]}
+export type Message={mine?:boolean,text:string,links?:string[],transactions?:{hash:string,label:string}[]}
 type Reply={reply?:string,confirmation_card?:unknown}
-type Result={status?:string,claim?:RecordItem,claims?:RecordItem[],id?:string,success?:boolean}
+type Result=Partial<RecordItem>&{claim?:RecordItem,claims?:RecordItem[],payments?:RecordItem[],success?:boolean}
 export function useChat(refresh:()=>void){
   const [messages,set]=useState<Message[]>([])
   const [draft,change]=useState('')
@@ -42,7 +43,13 @@ export function useChat(refresh:()=>void){
       if(!result||result.success===false||result.status==='FAILED')throw Error()
       const claims=result.claims??(result.claim?[result.claim]:result.id?[result as RecordItem]:[])
       const links=current.kind==='lock'?claims.filter(c=>c.status==='HELD'&&/^[\w-]+$/.test(c.id)).map(c=>linkFor(c.id)):[]
-      append({text:links.length?'Claim links ready to share.':'Request submitted. Check Activity for settlement.',links})
+      const payments=result.payments?.length?result.payments:[result]
+      const transactions=payments.flatMap((payment,i)=>{
+        const hash=onChainHash(payment)
+        const label=payment.recipient_label||current.items[i]?.recipient_label||'Payment '+(i+1)
+        return hash?[{hash,label}]:[]
+      })
+      append({text:links.length?'Claim links ready to share.':transactions.length?'Payment submitted.':'Request submitted. Check Activity for settlement.',links,transactions})
     }catch{
       append({text:'Unable to verify the result. Check Links and Activity before trying again.'})
     }finally{guard.current=false;setBusy('');refresh()}

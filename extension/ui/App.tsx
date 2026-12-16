@@ -9,6 +9,7 @@ import {Contacts} from './Contacts'
 import {Records} from './Records'
 import {Entry} from '../../shared/Entry'
 import {Personal} from '../../shared/Personal'
+import {ExplorerButton} from '../../shared/ExplorerButton'
 import {Icon} from './Icon'
 import {Fiber} from './Fiber'
 import {Card} from './Card'
@@ -154,6 +155,10 @@ function Demo({panel,switchMode,windowId}:{panel:boolean,switchMode:()=>void,win
       tab==='Chat'?<div className="thread">
         {messages.map((m,i)=><div className={'message'+(m.mine?' mine':'')} key={i}>{m.text}
           {m.links?.map(url=><div key={url}><button className="text" onClick={()=>copy(url)}>Copy for chat · {url.split('/').pop()}</button></div>)}
+          {m.transactions?.map(({hash,label})=><div key={hash} style={{marginTop:8}}>
+            {m.transactions!.length>1&&<div>{label}</div>}
+            <ExplorerButton hash={hash}/>
+          </div>)}
         </div>)}
         {busy&&<div className="processing" role="status"><Fiber busy/><h2>{busy}</h2><p>{routingLabel(messages.at(-1)?.text)}</p></div>}
         {pending&&<Card review={pending} cancel={()=>chat.cancel()} confirm={chat.confirm} edit={pending.kind==='refund'?undefined:()=>chat.cancel(true)}/>}
@@ -172,6 +177,7 @@ function Demo({panel,switchMode,windowId}:{panel:boolean,switchMode:()=>void,win
       <div className="fields">
         <p>CKB · Pudge Testnet</p>
         <b>Shared Demo Vault</b>
+        <ExplorerButton hash={wallet?.funding_tx_hash} label="View funding in Explorer" />
         <small>Test funds are shared. The rolling daily limit is 1,000 CKB across all users.</small>
         <button className="primary" onClick={switchMode} disabled={!!busy}>Switch to personal wallet</button>
         <a href={origin+'/app'} target="_blank" rel="noreferrer">Open Swiftlet wallet ↗</a>
