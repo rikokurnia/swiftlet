@@ -7,20 +7,24 @@ function strand(t: number, offset: number, end: boolean) {
   const curve = new Path2D();
   const a = Math.sin(t + offset) * 10;
   const b = Math.cos(t * .77 - offset) * 12;
-  const s = offset * 31;
-  if (end) {
-    curve.moveTo(-650, 165);
-    curve.bezierCurveTo(-200, 40, -125, 90, 32, 117 + s);
-    curve.bezierCurveTo(143, 113 + s, 159, 167 + b - s, 306, 148 + s * .3);
-    curve.bezierCurveTo(420, 142, 360, 95 + a + s, 530, 115 + a);
-    curve.bezierCurveTo(620, 135, 680, 2 + s, 840, 66);
-  } else {
-    curve.moveTo(-700, 110);
-    curve.bezierCurveTo(-350, 158, -120, 26 + s, 0, 116 + s);
-    curve.bezierCurveTo(180, 222 + b + s, 210, 130 + a - 2*s, 348, 144 - s);
-    curve.bezierCurveTo(430, 148 - s, 495, 183 + a + s, 582, 154 + a);
-    curve.bezierCurveTo(705, 112 + s * 2, 754, 233 + b - s, 865, 126 + b - s * 2);
-    curve.bezierCurveTo(1000, 10 - s * 3, 1080, 76, 1650, 172);
+  // Each anchor carries a tangent shared by its incoming and outgoing segments.
+  const s = offset;
+  const anchors = end ? [
+    [-700, 120, 0], [40, 112 + 21*s, 0], [260, 135 + a + 10*s, -.04],
+    [338, 138 - 9*s, -.18], [441, 98 + b - 12*s, 0], [530, 100 + a, -.2],
+    [730, 52, 0],
+  ] : [
+    [-700, 130, 0], [-65, 84 + 41*s, .08],
+    [155, 164 + 13*s + a, -.05], [345, 152 - 33*s + b, 0],
+    [575, 154 + a, -.16], [768, 163 + 26*s + b, -.02],
+    [984, 79 - 66*s, -.17], [1650, 120, 0],
+  ];
+  curve.moveTo(anchors[0][0], anchors[0][1]);
+  for (let i = 1; i < anchors.length; i++) {
+    const [x0, y0, slope0] = anchors[i-1];
+    const [x1, y1, slope1] = anchors[i];
+    const arm = (x1 - x0) * .39;
+    curve.bezierCurveTo(x0 + arm, y0 + arm*slope0, x1 - arm, y1 - arm*slope1, x1, y1);
   }
   return curve;
 }
@@ -41,19 +45,19 @@ function paint(ctx: CanvasRenderingContext2D, t: number, end: boolean) {
 
   ctx.strokeStyle = spectrum;
   for (let i = -15; i <= 15; i++) {
-    ctx.globalAlpha = .48 - Math.abs(i) * .018;
+    ctx.globalAlpha = .65 - Math.abs(i) * .022;
     ctx.lineWidth = .8;
     ctx.stroke(strand(t, i / 15, end));
   }
 
-  const core = strand(t, .63 + .12 * Math.sin(t), end);
+  const core = strand(t, .77 + .12 * Math.sin(t), end);
   const x = ((t * 132 + 780) % 1340) - 200;
   const light = ctx.createLinearGradient(x - 135, 0, x + 135, 0);
   light.addColorStop(0, "transparent");
   light.addColorStop(.5, "#b5ffff");
   light.addColorStop(1, "transparent");
 
-  for (const [size, strength] of [[48,.045],[28,.08],[16,.13],[9,.24],[5,.36],[2,.94]]) {
+  for (const [size, strength] of [[44,.018],[35,.025],[28,.04],[22,.06],[16,.095],[12,.13],[8,.24],[5,.44],[3,.92]]) {
     ctx.lineWidth = size;
     ctx.globalAlpha = strength;
     ctx.strokeStyle = spectrum;
@@ -61,6 +65,21 @@ function paint(ctx: CanvasRenderingContext2D, t: number, end: boolean) {
     ctx.strokeStyle = light;
     ctx.stroke(core);
   }
+  // The brightest point travels with the signal along the central crossing.
+  const crossing = end ? 338 : 575;
+  const distance = Math.abs(x - crossing);
+  const spark = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
+  spark.addColorStop(0, "#fff");
+  spark.addColorStop(.22, "#00baffbb");
+  spark.addColorStop(1, "transparent");
+  ctx.save();
+  ctx.globalAlpha = .4 + .6 * Math.exp(-distance / 70);
+  const center = end ? 131 : 154 + 10 * Math.sin(t + .8);
+  ctx.translate(crossing, center);
+  ctx.scale(65, 27);
+  ctx.fillStyle = spark;
+  ctx.fillRect(-1, -1, 2, 2);
+  ctx.restore();
   ctx.strokeStyle = "#c9ffff";
   ctx.lineWidth = 1.15;
   ctx.stroke(core);
@@ -87,12 +106,12 @@ export function Fiber({ end = false }) {
     }
     function refresh() {
       cancelAnimationFrame(frame);
-      if (!visible || document.hidden) return;
+      if (document.hidden) return;
       const ratio = Math.min(devicePixelRatio, 2);
       canvas.width = Math.round(canvas.clientWidth * ratio);
       canvas.height = Math.round(canvas.clientHeight * ratio);
       paint(ctx!, 0, end);
-      if (!reduced.matches) frame = requestAnimationFrame(tick);
+      if (visible && !reduced.matches) frame = requestAnimationFrame(tick);
     }
     const view = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
