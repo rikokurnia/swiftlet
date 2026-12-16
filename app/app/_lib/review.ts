@@ -105,6 +105,7 @@ export function validateReviewCard(card: unknown): ReviewPayload {
     total += shannons;
 
     const base: ReviewItem = {
+      review_id: typeof row.review_id === "string" ? row.review_id : undefined,
       recipient_label: recipient.trim(),
       amount_ckb: String(amountRaw).trim(),
       route,

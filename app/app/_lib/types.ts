@@ -12,6 +12,7 @@ export type ReviewRoute =
 export type ReviewKind = "direct" | "lock" | "refund";
 
 export interface ReviewItem {
+  review_id?: string;
   recipient_label: string;
   amount_ckb: string | number;
   route: ReviewRoute;
