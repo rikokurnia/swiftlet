@@ -19,7 +19,8 @@ export function Contacts({select}:{select:(name:string)=>void}){
   async function update(body:Partial<Contact>,form?:HTMLFormElement){
     lock(true)
     try{
-      await api('contacts',body,form?'POST':'DELETE')
+      if(form)await api('contacts',body)
+      else await api('contacts?id='+encodeURIComponent(body.id! ),undefined,'DELETE')
       form?.reset()
       remove('')
       await load()

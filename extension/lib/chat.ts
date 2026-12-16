@@ -4,7 +4,7 @@ import {review,endpoint,type Review} from './review'
 
 export type Message={mine?:boolean,text:string,links?:string[]}
 type Reply={reply?:string,confirmation_card?:unknown}
-type Result={status?:string,claims?:RecordItem[],id?:string,success?:boolean}
+type Result={status?:string,claim?:RecordItem,claims?:RecordItem[],id?:string,success?:boolean}
 export function useChat(refresh:()=>void){
   const [messages,set]=useState<Message[]>([])
   const [draft,change]=useState('')
@@ -21,7 +21,8 @@ export function useChat(refresh:()=>void){
     setBusy('Checking payment route…')
     try{
       const session_id=localStorage.sessionId ||= crypto.randomUUID()
-      const data=await api<Reply>('agent/chat',{message,session_id})
+      const history=messages.slice(-12).map(m=>({role:m.mine?'user':'assistant',content:m.text}))
+      const data=await api<Reply>('agent/chat',{message,session_id,history})
       if(data.confirmation_card)prepare(review(data.confirmation_card))
       else if(typeof data.reply==='string' && data.reply)append({text:data.reply})
       else throw Error()
@@ -37,9 +38,9 @@ export function useChat(refresh:()=>void){
     setBusy('Processing request…')
     try{
       const current=review(pending)
-      const result=await api<Result>(endpoint(current),current.kind==='refund'?{}:{items:current.items})
+      const result=await api<Result>(endpoint(current),current.kind==='refund'?{claim_id:current.items[0].claim_id}:{items:current.items})
       if(!result||result.success===false||result.status==='FAILED')throw Error()
-      const claims=result.claims??(result.id?[result as RecordItem]:[])
+      const claims=result.claims??(result.claim?[result.claim]:result.id?[result as RecordItem]:[])
       const links=current.kind==='lock'?claims.filter(c=>c.status==='HELD'&&/^[\w-]+$/.test(c.id)).map(c=>linkFor(c.id)):[]
       append({text:links.length?'Claim links ready to share.':'Request submitted. Check Activity for settlement.',links})
     }catch{

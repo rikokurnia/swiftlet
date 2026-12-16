@@ -15,6 +15,10 @@ declare const chrome:{
   windows:{getCurrent:()=>Promise<{id:number}>},
   sidePanel:{open:(options:{windowId:number})=>Promise<void>}
 }
+function routingLabel(message?:string){
+  const payment=message?.match(/^send ([\d.,]+) CKB to (.+?)[.]?$/i)
+  return payment?payment[2]+' · '+payment[1]+' CKB':message
+}
 export function App({panel=false}:{panel?:boolean}){
   const [started,start]=useState(false)
   const [wallet,setWallet]=useState<Status>()
@@ -108,8 +112,8 @@ export function App({panel=false}:{panel?:boolean}){
       select('Chat')
     }catch{notify('Invalid claim details. Refresh Links.')}
   }
-  const claims=list(wallet?.claims??wallet?.active_claims)
-  const activity=list(wallet?.activity??[...list(wallet?.direct_payments),...claims])
+  const claims=list(wallet?.claims?.length?wallet.claims:wallet?.active_claims)
+  const activity=list(wallet?.activity?.length?wallet.activity:[...list(wallet?.direct_payments),...claims])
   const home=tab==='Chat'&&!messages.length&&!pending&&!busy
   if(!started)return <Welcome start={connect} panel={panel}/>
   return <main className={panel?'panel':''}>
@@ -126,7 +130,7 @@ export function App({panel=false}:{panel?:boolean}){
         {messages.map((m,i)=><div className={'message'+(m.mine?' mine':'')} key={i}>{m.text}
           {m.links?.map(url=><div key={url}><button className="text" onClick={()=>copy(url)}>Copy for chat · {url.split('/').pop()}</button></div>)}
         </div>)}
-        {busy&&<div className="processing" role="status"><Fiber busy/><h2>{busy}</h2><p>{messages.at(-1)?.text}</p></div>}
+        {busy&&<div className="processing" role="status"><Fiber busy/><h2>{busy}</h2><p>{routingLabel(messages.at(-1)?.text)}</p></div>}
         {pending&&<Card review={pending} cancel={()=>chat.cancel()} confirm={chat.confirm} edit={pending.kind==='refund'?undefined:()=>chat.cancel(true)}/>}
       </div>:<div className="records">
         <div className="row"><h2>{tab==='Links'?'Claim links':'Activity'}</h2><button className="text" onClick={()=>refresh(true)}>Refresh</button></div>
