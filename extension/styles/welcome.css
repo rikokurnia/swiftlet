@@ -1,0 +1,16 @@
+main.welcome{background:radial-gradient(ellipse at 55% 35%,#00359177,transparent 50%),linear-gradient(#030453,#000431 80%);padding:18px 0 6%;justify-content:space-between;overflow-y:auto;align-items:center;text-align:center}
+.welcome .brand{align-self:flex-start;margin-left:4%;gap:7px}
+.welcome .brand img{width:28px;background:linear-gradient(#17f4ff,#0063bc 70%);border-radius:7px;padding:4px;height:28px}
+.pavilion{width:100%;position:relative;aspect-ratio:4/3;font-size:4cqw;flex:none;animation:enter .65s both}
+.pavilion img,.pavilion svg,.pavilion b{position:absolute}
+.pavilion img{width:108%;left:-4%;top:11%;filter:drop-shadow(0 0 17px #008dff66)}
+.pavilion svg{inset:0;stroke:var(--aqua);fill:none;filter:drop-shadow(0 0 5px #00dfff)}
+.pavilion circle{fill:white;animation:pulse 2.7s infinite ease-in-out}
+.pavilion b:first-of-type{top:9%;left:11%}
+.pavilion b:nth-of-type(2){top:2%;right:6%}
+.pavilion b:last-child{bottom:8%;left:10%}
+.welcome h1{font-size:9.65cqw;font-weight:790;letter-spacing:-.045em}
+.welcome span{color:var(--aqua)}
+.welcome p{color:white;font-size:5.1cqw;line-height:1.4;margin:10px 0 20px;font-weight:510}
+.welcome .primary{width:92%;min-height:59px;font-size:23px;gap:16px}
+@keyframes pulse{50%{filter:drop-shadow(0 0 7px white);stroke-width:4}}

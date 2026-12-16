@@ -1,0 +1,28 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;--aqua:#00f4ff;--edge:#176599;--muted:#bad1ec;font:15px 'Mona Sans Variable',sans-serif;color:#f7faff;background:#00132b}
+body,h1,h2,h3,p{margin:0}
+main{width:400px;height:600px;display:flex;flex-direction:column;overflow:hidden;position:relative;margin:auto;container-type:inline-size;background:radial-gradient(ellipse at top,#01275266,transparent 46%),linear-gradient(90deg,#00417f77,transparent 10%,transparent 90%,#00417f77),linear-gradient(#002b5c,#00152f 19%,#00152e 80%,#003267)}
+main.panel{width:100%;max-width:480px;height:100dvh}
+button,input{font:inherit;color:inherit;background:none;border:none;padding:0;min-width:0}
+button,.primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;font-weight:580;transition:transform .16s,color .2s,background-color .2s}
+button:active:not(:disabled){transform:scale(.96)}
+button:disabled{cursor:default}
+button:hover:enabled,a:hover{color:var(--aqua)}
+:focus-visible{outline:2px solid var(--aqua);outline-offset:1px}
+.primary{background:linear-gradient(168deg,#00fcff,#00d2ed);color:#00122e;border-radius:15px;min-height:43px;width:100%;font-size:17px;font-weight:740;letter-spacing:-.4px}
+.primary:hover:enabled{color:#00122e;filter:brightness(1.08);box-shadow:0 0 24px #00dbff40}
+.brand{display:flex;gap:10px;align-items:center;font-size:22px;font-weight:740;letter-spacing:-.5px}
+.brand img{width:21px}
+header,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{padding:0 4.5%;height:55px;flex:none;gap:4%}
+header .brand{margin-right:auto}
+header span{font-size:13px;font-weight:560}
+header button{width:24px;height:34px}
+i{display:inline-block;width:7px;height:7px;background:#00ffda;border-radius:100%;margin-right:6px}
+h1,h2,h3{letter-spacing:-.035em}
+h2{font-size:20px}
+small,p,details{color:var(--muted)}
+small{display:block;font-size:13px}
+a,.text{color:#60caff;text-decoration:none;font-size:14px}
+@keyframes enter{from{opacity:0;transform:translateY(9px)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
