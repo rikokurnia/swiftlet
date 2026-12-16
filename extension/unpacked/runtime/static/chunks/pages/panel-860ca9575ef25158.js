@@ -1,0 +1,1 @@
+(self.webpackChunk_N_E=self.webpackChunk_N_E||[]).push([[946],{5950:(n,_,e)=>{(window.__NEXT_P=window.__NEXT_P||[]).push(["/panel",function(){return e(9179)}])},9179:(n,_,e)=>{"use strict";e.r(_),e.d(_,{default:()=>r});var u=e(6514),s=e(7748);function r(){return(0,u.jsx)(s.q,{panel:!0})}}},n=>{n.O(0,[748,636,593,792],()=>n(n.s=5950)),_N_E=n.O()}]);
