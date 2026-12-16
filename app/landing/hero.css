@@ -5,11 +5,11 @@
   h1 span { color: var(--aqua) }
   .pitch { width: fit-content }
   .pitch p { font-size: clamp(15px,1.74cqw,20px); line-height: 1.45; font-weight: 520; margin: 1.6cqw 0 2.35cqw; letter-spacing: -.01em }
-  .actions { gap: 1.55cqw }
-  .actions .pill { height: 4.25cqw; width: 16.9cqw; font-size: 1.85cqw }
+  .actions { gap: 1.2cqw }
+  .actions .pill { height: clamp(44px,4.5cqw,52px); width: max(124px,14.5cqw); font-size: clamp(14px,1.5cqw,17px) }
   .actions .extension {
-    width: 19cqw; background: #001e4259; color: white; border: 1px solid;
-    font-size: 1.7cqw; font-weight: 610; gap: .7em;
+    width: max(150px,17cqw); background: #001e4259; color: white; border: 1px solid;
+    font-size: clamp(14px,1.5cqw,17px); font-weight: 610; gap: .7em;
   }
   .extension:hover { border-color: var(--aqua); background-color: #073261 }
   .chrome-icon {
