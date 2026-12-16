@@ -1,15 +1,15 @@
-@import "@fontsource-variable/mona-sans";
+@import "@fontsource-variable/plus-jakarta-sans";
 
 .swiftlet {
   --aqua: #00f8fa;
   --ink: #001128;
   --rule: #a0b7d4;
   background:
-    radial-gradient(ellipse 85% 7% at 48% 0%, #00255575, transparent),
+    radial-gradient(ellipse 85% 7% at 48% 0%, #004db682, transparent),
     linear-gradient(90deg, #00428e, #00204b 8%, transparent 21% 79%, #00204b 92%, #00428e),
     linear-gradient(#001630, #001d40);
   color: #fafaff;
-  font-family: "Mona Sans Variable", Arial, sans-serif;
+  font-family: "Plus Jakarta Sans Variable", Arial, sans-serif;
   font-weight: 600;
   line-height: 1.2;
   overflow: clip;
@@ -24,10 +24,18 @@
 }
 
 .swiftlet :is(h1,h2,h3,.brand) {
-  font-weight: 785;
-  letter-spacing: -.027em;
+  font-weight: 800;
+  letter-spacing: -.017em;
   line-height: 1.02;
   text-shadow: 0 .07em .13em #0006;
+}
+
+@media (min-width: 701px) {
+  .swiftlet h2 { transform: scaleX(1.057); transform-origin: left }
+  .swiftlet #features h2 { transform-origin: center; transform: scaleX(1.11) }
+  .swiftlet h1 { transform: scaleX(1.03); transform-origin: left }
+  .swiftlet h1 span { display: inline-block; transform: scaleX(1.045); transform-origin: left }
+  .swiftlet .pitch p { font-size: 2.11cqw }
 }
 
 .swiftlet :is(a,summary,button):focus-visible {

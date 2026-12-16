@@ -28,7 +28,7 @@
     font-weight: 750; border-radius: 100px; background: var(--aqua); color: var(--ink);
   }
   .steps { border-left: 1px solid var(--rule); padding-left: 3.1cqw; flex: 1 }
-  .steps h2 { font-size: 4.94cqw }
+  .steps h2 { font-size: 4.85cqw }
   .steps ol { margin: 2cqw .7cqw 3.4cqw; font-size: 1.92cqw }
   .steps li { width: 24%; position: relative }
   .steps li::before {
@@ -41,7 +41,7 @@
   .steps ol::before {
     content: ""; position: absolute; inset: .54em 12% auto; height: 1px; background: var(--aqua);
   }
-  .steps p { gap: 1.25cqw; font-size: 1.64cqw }
+  .steps p { gap: 1.25cqw; font-size: 1.62cqw; letter-spacing: -.012em }
   .steps p svg { width: 6.8cqw; filter: drop-shadow(0 0 5px #009dff) }
 }
 @keyframes beacon { 12% { transform: scale(1.2); background: white } 28% { transform: none } }
@@ -51,7 +51,7 @@
     .steps { border: 0; text-align: center; padding: 0 }
     .steps h2 { font-size: 8cqw }
     .steps ol { margin: 6cqw 0; font-size: 4cqw }
-    .steps p { justify-content: center; font-size: 3.5cqw; gap: 2cqw }
+    .steps p { justify-content: center; font-size: 3.4cqw; gap: 2cqw; text-wrap: balance }
     .steps p svg { width: 10cqw }
     .review-card { width: 100%; padding: 4cqw 6cqw; border-radius: 5cqw }
   }

@@ -21,8 +21,9 @@ function Wallet() {
       </div>
       <div className="speech flex justify-center items-center">
         <svg className="bubble" viewBox="0 0 320 96" fill="none" preserveAspectRatio="none">
+          <defs><radialGradient id="message" r="66%" cy="35%"><stop stopColor="#001733"/><stop offset=".6" stopColor="#002d63"/><stop offset="1" stopColor="#009cfa"/></radialGradient></defs>
           <path d="M26 3 H294 Q317 3 317 26 V39 Q317 62 294 62 H210 L166 92 L182 62 H26 Q3 62 3 39 V26 Q3 3 26 3Z"
-            stroke="#d2ffff" strokeWidth="1.8" fill="#003479" fillOpacity=".6"/>
+            stroke="#d2ffff" strokeWidth="1.8" fill="url(#message)"/>
         </svg>
         <svg className="chat" viewBox="0 0 32 28" fill="currentColor">
           <path fill="none" stroke="currentColor" strokeWidth="2" d="M5 19C-3 10 5 2 16 2S31 7 30 13Q29 24 12 23L4 26Z"/>
