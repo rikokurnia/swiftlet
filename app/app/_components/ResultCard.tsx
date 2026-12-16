@@ -3,6 +3,8 @@
 import { useState } from "react";
 import { formatCkbAmount, formatTimeRemaining } from "../_lib/amount";
 import { claimUrlFor, explorerTxUrl, shortHash } from "../_lib/api";
+import { ExplorerButton } from "../../../shared/ExplorerButton";
+import { onChainHash } from "../../../shared/transaction";
 import type { SettlementResult } from "../_lib/types";
 import {
   CheckIcon,
@@ -43,11 +45,9 @@ export function ResultCard({ result, onCopy, onCancelClaim }: ResultCardProps) {
     }
   }
 
-  const l1Hash = result.l1_tx_hash || (
-    result.settlement_tx_hash && result.settlement_tx_hash.startsWith("0x")
-      ? result.settlement_tx_hash
-      : undefined
-  );
+  const single = result.items?.length === 1 ? result.items[0] : undefined;
+  const l1Hash = onChainHash({ ...result, route: single?.route }) ||
+    (single && onChainHash(single));
   const fiberHash = result.fiber_payment_hash || result.payment_hash;
 
   return (
@@ -173,21 +173,24 @@ export function ResultCard({ result, onCopy, onCancelClaim }: ResultCardProps) {
       {result.kind === "direct" && result.items && result.items.length > 1 && (
         <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
           {result.items.map((item, idx) => (
-            <div className="sw-proof-row" key={`${item.recipient_label}-${idx}`}>
+            <div className="sw-proof-row" style={{ flexWrap: "wrap" }} key={`${item.recipient_label}-${idx}`}>
               <span style={{ fontWeight: 650, color: "#eef6ff", fontSize: "13.5px" }}>
                 {item.recipient_label}
               </span>
               <span className="sw-tabular" style={{ fontWeight: 750, color: "var(--sw-aqua)" }}>
                 {formatCkbAmount(item.amount_ckb)} CKB
               </span>
+              <ExplorerButton hash={onChainHash(item)} />
             </div>
           ))}
         </div>
       )}
 
       {(fiberHash || l1Hash || result.preimage) && (
+        <div className="sw-receipt-actions">
+        <ExplorerButton hash={l1Hash} />
         <details className="sw-proof-drawer">
-          <summary>Cryptographic proof & explorer links</summary>
+          <summary>Inspect proof</summary>
           <div className="sw-proof-grid">
             {fiberHash && (
               <div className="sw-proof-row">
@@ -239,6 +242,7 @@ export function ResultCard({ result, onCopy, onCancelClaim }: ResultCardProps) {
             )}
           </div>
         </details>
+        </div>
       )}
     </section>
   );
