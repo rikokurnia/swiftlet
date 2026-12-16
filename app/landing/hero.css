@@ -1,5 +1,5 @@
 .swiftlet {
-  .fiber { bottom: 1cqw; width: 100vw; height: 23.2cqw; left: 50%; transform: translateX(-50%) }
+  .fiber { bottom: 1cqw; width: 100vw; height: 20cqw; left: 50%; transform: translateX(-50%) }
   .hero { padding: 5.2cqw 0 0 5.9cqw; height: 44.8cqw }
   h1 { font-size: 6.25cqw; line-height: 1.035; letter-spacing: -.04em; font-weight: 800 }
   h1 span { color: var(--aqua) }
@@ -25,14 +25,14 @@
     border-radius: 50%; background: #228af8;
   }
   .wallet {
-    position: absolute; z-index: 2; width: 48cqw; top: 4.2cqw; right: 5.6cqw;
+    position: absolute; z-index: 2; width: 43.4cqw; top: 4.6cqw; right: 6.7cqw;
     aspect-ratio: 1.52; container-type: inline-size;
-    animation: drift 6s ease-in-out infinite;
+    animation: drift 8s ease-in-out infinite;
   }
   .pocket {
     position: absolute; inset: 24% 0 0;
     transform: rotate(6deg) skewX(-3deg);
-    filter: drop-shadow(0 3cqw 2cqw #0009);
+    filter: drop-shadow(0 2cqw 2cqw #0007);
   }
   .pocket img { position: absolute; width: 100%; height: 100% }
   .pocket img:first-child { animation: lift 6s ease-in-out infinite }
@@ -49,7 +49,7 @@
   }
   .bubble {
     position: absolute; inset: 0; z-index: -1; width: 100%; height: 149%;
-    filter: drop-shadow(0 0 2px #00caff) drop-shadow(0 0 5px #009dff) drop-shadow(0 0 10px #0084ff);
+    filter: drop-shadow(0 0 2px #00caff) drop-shadow(0 0 5px #009dff) drop-shadow(0 0 9px #0084ff80);
   }
   .chat { width: 1.48em; color: var(--aqua) }
   .chat circle { animation: typing 3s ease infinite }
@@ -58,7 +58,7 @@
 }
 
 @keyframes typing { 10% { transform: translateY(-3px) } 20%,100% { transform: none } }
-@keyframes drift { 50% { translate: 0 -2% } }
+@keyframes drift { 50% { translate: 0 -1.5% } }
 @keyframes lift { 50% { translate: 0 var(--rise,-4%) } }
 
 @media (max-width: 700px) {
