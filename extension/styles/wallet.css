@@ -1,0 +1,22 @@
+.wallet{width:93%;height:39.5cqw;position:relative;flex:none;align-self:center;transition:height .52s cubic-bezier(.22,.82,.22,1),width .45s;filter:drop-shadow(0 10px 8px #000b)}
+.layer{position:absolute;width:100%;height:100%;pointer-events:none;transition:transform .5s,opacity .3s}
+.address{position:absolute;top:18%;right:9%;font-size:3.1cqw;transition:opacity .2s}
+.funds{position:absolute;left:10%;top:54%;display:grid;grid-template-columns:auto 1fr;column-gap:9px;font-size:3.15cqw;align-items:center;font-weight:540}
+.funds button{justify-self:start;position:relative}
+.funds b{grid-column:1/-1;font-size:6.7cqw;font-weight:730;letter-spacing:-.025em}
+.funds img{display:none}
+.hiddenBalance:after{content:'';position:absolute;width:100%;height:1px;background:white;transform:rotate(45deg)}
+.toggle{position:absolute;right:4%;top:0;height:30%;width:11%;transform:rotate(180deg)}
+.compact{width:98%;height:51px}
+.compact .layer:first-child{transform:scaleX(1.1)}
+.compact .layer:nth-child(2){opacity:0;transform:translateY(20%)}
+.compact .layer:nth-child(3){height:151%;bottom:-5%;clip-path:inset(0 0 0 0 round 16px)}
+.compact .address{opacity:0;pointer-events:none}
+.compact .funds{left:8%;top:15%;height:78%;display:flex;gap:3cqw;animation:enter .26s .18s both}
+.compact .funds img{display:block;width:5cqw}
+.compact .funds span{height:19px;border-left:1px solid #2e5786;font-size:0}
+.compact .funds b{font-size:4.35cqw;order:1}
+.compact .funds button{order:2}
+.compact .toggle{top:12%;height:80%;transform:none}
+.compact:after{content:'';background:linear-gradient(90deg,transparent,#021731 30%,#02203e 80%,transparent);position:absolute;right:4%;width:22%;height:55%;top:23%;pointer-events:none;z-index:1}
+.compact .toggle{z-index:2}
