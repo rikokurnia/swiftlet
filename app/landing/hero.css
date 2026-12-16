@@ -1,4 +1,5 @@
 .swiftlet {
+  .fiber { bottom: 1cqw; width: 100vw; height: 23.2cqw; left: 50%; transform: translateX(-50%) }
   .hero { padding: 5.6cqw 0 0 5.9cqw; height: 47.9cqw }
   h1 { font-size: 7.52cqw; line-height: .97; font-weight: 805 }
   h1 span { color: var(--aqua) }
@@ -64,6 +65,7 @@
   .swiftlet {
     .hero { height: auto; padding: 7cqw 0 15cqw; text-align: center }
     .pitch { margin: auto }
+    .hero .fiber { height: 32cqw; bottom: 1cqw }
     h1 { font-size: 14.6cqw }
     .pitch p { margin: 4cqw 0 5cqw; font-size: 4.6cqw }
     .actions { gap: 3cqw; justify-content: center }

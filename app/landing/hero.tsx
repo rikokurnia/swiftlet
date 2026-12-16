@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Fiber } from "./fiber";
 import { Launch, repository } from "./navigation";
 import "./hero.css";
 
@@ -46,5 +47,6 @@ export function Hero() {
       </div>
     </div>
     <Wallet />
+    <Fiber />
   </section>;
 }
