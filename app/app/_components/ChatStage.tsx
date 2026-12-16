@@ -229,7 +229,7 @@ export function ChatStage({
       </div>
 
       {/* Conversation Header */}
-      <div className="sw-stage-header">
+      <div className="sw-stage-header" data-empty={isEmpty}>
         {renaming ? (
           <form onSubmit={submitRename} style={{ display: "flex", gap: "8px", flex: 1 }}>
             <input
