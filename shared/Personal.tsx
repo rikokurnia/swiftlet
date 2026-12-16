@@ -68,6 +68,7 @@ export function Personal({address,connect,disconnect,demo,prepare,error,origin="
    finally{guard.current=false;wait(false)}
  }
  function reset(){
+   setBalance(undefined);
    localStorage.removeItem("swiftlet.watch");view("");enter("");report("");tell("");
    if(address)disconnect();
  }
@@ -132,7 +133,7 @@ export function Personal({address,connect,disconnect,demo,prepare,error,origin="
          {initialDraft&&<p>Connect the wallet for {short(initialDraft.from)} to continue reviewing the extension draft.</p>}
          <button className="sl-action" onClick={connect}>Connect wallet</button>
          <label>Or view a public address<input placeholder="ckt1…" value={input} onChange={e=>enter(e.target.value.trim())}/></label>
-         <button onClick={()=>{if(!looksLikePudge(input))return tell("Enter a testnet address starting with ckt1.");view(input);tell("");refresh(n=>n+1)}}>View balance only →</button>
+         <button onClick={()=>{if(!looksLikePudge(input))return tell("Enter a testnet address starting with ckt1.");setBalance(undefined);view(input);tell("");refresh(n=>n+1)}}>View balance only →</button>
        </>:mismatch?<p>This draft belongs to {short(initialDraft!.from)}. Disconnect and select the same wallet you paired in Chrome.</p>
        :receipt?<><h1>Transfer submitted</h1><a href={explorer+"/transaction/"+receipt} target="_blank" rel="noreferrer">Track in Explorer ↗</a>
          <button disabled={busy} onClick={()=>{show("");destination("");change("");tell("")}}>New transfer</button></>

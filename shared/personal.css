@@ -2,6 +2,9 @@
 .sl-bar,.sl-links,.sl-form form {display:flex;align-items:center;justify-content:space-between;gap:10px}
 .sl-bar {margin-bottom:26px}
 .sl-menu {position:relative;z-index:3}
+.sl-bar {position:relative}
+.sl-bar:has(.sl-menu[open]) {justify-content:flex-start}
+.sl-menu[open] {position:absolute;top:0;right:0;min-width:196px;border:1px solid #4473a1}
 .sl-menu summary {list-style:none;cursor:pointer;border-radius:28px;padding:9px 16px;border:1px solid #5082af80;color:#f6fbff;background:#092646;font-size:14px;font-weight:700}
 .sl-menu[open]{background:#021933;box-shadow:0 0 28px #0007;border-radius:20px}
 .sl-menu[open] :is(button,a) {display:block;width:100%;padding:9px 14px;text-align:left;font-size:13px}
@@ -35,6 +38,14 @@
  .sl-bar img {width:18px}
  .sl-menu summary {font-size:12px;padding:8px 11px}
  .sl-columns section:first-child{padding:0 3px 16px}
+ .sl-extension .sl-desk {padding:12px 16px}
+ .sl-extension .sl-bar {margin-bottom:10px}
+ .sl-extension .sl-leather {width:72%;margin:8px auto}
+ .sl-extension .sl-columns section:first-child {padding-bottom:10px}
+ .sl-extension .sl-form {padding:14px;gap:10px}
+ .sl-extension .sl-form input {padding:9px 11px}
+ .sl-extension .sl-form p {font-size:12px}
+ .sl-extension .sl-form .sl-alt {padding-top:9px}
  .sl-leather {margin:14px auto;width:min(100%,340px);container-type:inline-size}
  .sl-columns p {font-size:13px}
  .sl-form {padding:18px;gap:12px}

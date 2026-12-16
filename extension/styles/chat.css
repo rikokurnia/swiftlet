@@ -9,7 +9,7 @@
 .processing p{white-space:nowrap;text-overflow:ellipsis;overflow:hidden;padding:0 10%}
 .ready{display:flex;align-items:center;gap:10px;margin-bottom:11px;font-weight:540}
 .ready .fiber{width:48px;height:17px}
-section{border-radius:16px;padding:13px 16px;background:#001933ad;border-color:#0085bf;margin-bottom:9px}
+:where(.thread,.records,dialog:not(.sl-tour)) section{border-radius:16px;padding:13px 16px;background:#001933ad;border-color:#0085bf;margin-bottom:9px}
 .review section{padding-bottom:0}
 .recipient{margin:12px 0 5px}
 .recipient div{flex:1}
