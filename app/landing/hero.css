@@ -1,0 +1,74 @@
+.swiftlet {
+  .hero { padding: 5.6cqw 0 0 5.9cqw; height: 47.9cqw }
+  h1 { font-size: 7.52cqw; line-height: .97; font-weight: 805 }
+  h1 span { color: var(--aqua) }
+  .pitch { width: fit-content }
+  .pitch p { font-size: 2.08cqw; margin: 1.3cqw 0 2.6cqw .4cqw; letter-spacing: -.01em }
+  .actions { gap: 1.55cqw }
+  .actions .pill { height: 4.25cqw; width: 16.9cqw; font-size: 1.85cqw }
+  .actions .extension {
+    width: 19cqw; background: #001e4259; color: white; border: 1px solid;
+    font-size: 1.7cqw; font-weight: 610; gap: .7em;
+  }
+  .extension:hover { border-color: var(--aqua); background-color: #073261 }
+  .chrome-icon {
+    display: grid;
+    place-items: center;
+    width: 1.55em;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: conic-gradient(from -60deg,#ec4136 33.33%,#facb24 0 66.66%,#22ac68 0);
+  }
+  .chrome-icon::before {
+    content: ""; width: 51%; aspect-ratio: 1; border: .09em solid white;
+    border-radius: 50%; background: #228af8;
+  }
+  .wallet {
+    position: absolute; z-index: 2; width: 49cqw; top: 4.2cqw; right: 5.6cqw;
+    aspect-ratio: 1.52; container-type: inline-size;
+    animation: drift 6s ease-in-out infinite;
+  }
+  .pocket {
+    position: absolute; inset: 21% 0 0;
+    transform: rotate(6deg) skewX(-5deg);
+    filter: drop-shadow(0 3cqw 2cqw #0009);
+  }
+  .pocket img { position: absolute; width: 100%; height: 100% }
+  .pocket img:first-child { animation: lift 6s ease-in-out infinite }
+  .pocket img:nth-child(2) { animation: lift 6s .3s ease-in-out infinite; --rise: -2% }
+  .balance {
+    position: absolute; top: 53%; left: 10%; font-size: 3.25cqw;
+    transform: skewX(5deg); font-weight: 540;
+  }
+  .balance svg { width: 1.5em; display: inline; margin-left: .85em }
+  .balance strong { font-size: 7.6cqw; font-weight: 775; margin-top: .15em }
+  .speech {
+    position: absolute; width: 69%; height: 21%; right: -2.5%; gap: .52em;
+    font-size: 4.65cqw; font-weight: 675; transform: rotate(-1deg);
+  }
+  .bubble {
+    position: absolute; inset: 0; z-index: -1; width: 100%; height: 149%;
+    filter: drop-shadow(0 0 2px cyan) drop-shadow(0 0 5px #009dff) drop-shadow(0 0 10px #0084ff);
+  }
+  .chat { width: 1.48em; color: var(--aqua) }
+  .chat circle { animation: typing 3s ease infinite }
+  .chat circle:nth-child(3) { animation-delay: .15s }
+  .chat circle:last-child { animation-delay: .3s }
+}
+
+@keyframes typing { 10% { transform: translateY(-3px) } 20%,100% { transform: none } }
+@keyframes drift { 50% { translate: 0 -2% } }
+@keyframes lift { 50% { translate: 0 var(--rise,-4%) } }
+
+@media (max-width: 700px) {
+  .swiftlet {
+    .hero { height: auto; padding: 7cqw 0 15cqw; text-align: center }
+    .pitch { margin: auto }
+    h1 { font-size: 14.6cqw }
+    .pitch p { margin: 4cqw 0 5cqw; font-size: 4.6cqw }
+    .actions { gap: 3cqw; justify-content: center }
+    .actions .pill { width: 38cqw; height: max(44px,11cqw); font-size: 4.2cqw }
+    .actions .extension { width: 45cqw; font-size: 3.9cqw }
+    .wallet { position: relative; margin: 9cqw auto 0; width: 85cqw; right: auto; top: auto; text-align: left }
+  }
+}
