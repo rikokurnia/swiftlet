@@ -5,7 +5,7 @@ export const routes = {
   FIBER_TO_L1:'Fiber → CKB L1', CLAIM_LINK:'Fiber Hold Invoice', CANCEL:'Refund claim'
 }
 export type Item = {
-  recipient_label:string, amount_ckb:string|number, route:keyof typeof routes,
+  review_id?:string,recipient_label:string, amount_ckb:string|number, route:keyof typeof routes,
   destination?:string, memo?:string, expires_at?:string, claim_id?:string
 }
 export type Review = {items:Item[], kind:'direct'|'lock'|'refund', total:bigint}
@@ -26,7 +26,7 @@ export function review(card:unknown):Review {
     const n = shannons(amount_ckb)
     if(n<=0n) return fail()
     total += n
-    const base = {recipient_label,amount_ckb,memo}
+    const base = {recipient_label,amount_ckb,memo,...(row.review_id?{review_id:row.review_id}:{})}
     if(route==='CANCEL'){
       if(!valid(claim_id)||!slug.test(claim_id)||rows.length!==1) return fail()
       return {...base,route,claim_id}

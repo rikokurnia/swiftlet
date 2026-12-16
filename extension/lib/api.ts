@@ -1,10 +1,10 @@
-export const origin = 'https://swiftlet.vercel.app'
+export const origin = process.env.NEXT_PUBLIC_SWIFTLET_ORIGIN || 'https://swiftlet.vercel.app'
 
 export async function api<T>(path:string, body?:unknown, method = body ? 'POST' : 'GET'):Promise<T> {
   const response = await fetch(origin+'/api/'+path, {
     credentials:'include', cache:'no-store', redirect:'error', method,
-    signal: AbortSignal.timeout(30000),
-    headers:body ? {'Content-Type':'application/json'} : {},
+    signal: AbortSignal.timeout(100000),
+    headers:{'X-Swiftlet-Session':localStorage.swiftletSession ||= crypto.randomUUID(),...(body ? {'Content-Type':'application/json'} : {})},
     body:body ? JSON.stringify(body) : undefined
   })
   if (!response.ok) throw Error(response.status === 401 ? 'Connect your wallet in Swiftlet.' : 'Swiftlet is unavailable. Try again later.')
