@@ -1,14 +1,14 @@
 .swiftlet {
   #faq { margin: 7cqw 5.7cqw 0; gap: 5cqw }
   #faq h2 {
-    font-size: 4.85cqw; margin-top: .65cqw; padding: 1.1cqw 5.1cqw 1.1cqw 0;
+    font-size: clamp(30px,3.6cqw,42px); margin-top: .65cqw; padding: 1.1cqw 5.1cqw 1.1cqw 0;
     border-right: 1px solid var(--rule);
   }
   details { border-top: 1px solid var(--rule) }
   details:last-child { border-bottom: 1px solid var(--rule) }
   summary {
-    font-size: 2.05cqw; cursor: pointer; list-style: none; display: flex;
-    align-items: center; justify-content: space-between; min-height: 4.13cqw;
+    font-size: clamp(16px,1.65cqw,19px); cursor: pointer; list-style: none; display: flex;
+    align-items: center; justify-content: space-between; min-height: max(48px,4.6cqw);
   }
   summary::-webkit-details-marker { display: none }
   summary::after {
@@ -20,7 +20,7 @@
   details[open] summary::after { transform: rotate(45deg) }
   details[open] summary, summary:hover { color: var(--aqua) }
   details p {
-    max-width: 62ch; color: #c6e3ff; font-size: max(15px,1.65cqw); line-height: 1.55;
+    max-width: 62ch; color: #c6e3ff; font-size: clamp(15px,1.4cqw,16px); line-height: 1.55;
     padding: .25em 1em 1em 0; font-weight: 480; animation: answer .3s ease-out;
   }
 }
