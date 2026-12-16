@@ -8,3 +8,4 @@ next-env.d.ts
 *.log
 
 .vercel/
+/public/Swiftlet.zip

@@ -2,6 +2,9 @@
   "name": "swiftlet",
   "private": true,
   "scripts": {
+    "stage:extension": "node -e \"require('node:fs').copyFileSync('extension/Swiftlet.zip', 'public/Swiftlet.zip')\"",
+    "predev": "npm run stage:extension",
+    "prebuild": "npm run stage:extension",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
