@@ -1,12 +1,103 @@
+<div align="center">
+
+<img src="public/Swiftlet/onboarding/pavilion.webp" alt="Swiftlet payment pavilion with the Nervos CKB mark" width="420">
+
 # Swiftlet
 
-[Chat wallet](https://swiftlet.vercel.app/app) · [Live verification](https://swiftlet.vercel.app/guide) · [Chrome extension](https://swiftlet.vercel.app/Swiftlet.zip)
+**Send a reward now. Let the recipient choose how to collect it.**
 
-Swiftlet routes native CKB payments on Pudge through Fiber v0.10.1. Gemini proposes a review card for a transfer, batch, claim link or cancellation. Confirmation is a separate request. The shared demo vault has a rolling 1,000 CKB limit. Contacts and history belong to the current browser session.
+A chat wallet for community payouts on Nervos Fiber. Organizers can pay a contributor before they know their wallet address. Recipients can claim later over Fiber or on CKB.
 
-## Live run on 16 December 2026
+[![Network](https://img.shields.io/badge/CKB-Pudge_Testnet-00C8E8?style=flat-square)](https://swiftlet.vercel.app/guide)
+[![Fiber](https://img.shields.io/badge/Fiber-v0.10.1-0068DF?style=flat-square)](#how-fiber-works)
+[![Chrome](https://img.shields.io/badge/Chrome-Manifest_V3-123565?style=flat-square)](https://swiftlet.vercel.app/Swiftlet.zip)
 
-The two Swiftlet nodes supplied the payer and invoice endpoints. The sender's funding address received both L1 test payouts. Each Explorer link below corresponds to a committed transaction.
+[Open Swiftlet](https://swiftlet.vercel.app/app) · [Live verification](https://swiftlet.vercel.app/guide) · [Chrome extension](https://swiftlet.vercel.app/Swiftlet.zip) · [Judge walkthrough](#judge-walkthrough) · [Payment evidence](#payment-evidence) · [Run locally](#run-locally)
+
+</div>
+
+## Project overview
+
+A community organizer has just approved two bounties. One contributor has a Fiber invoice ready. The other is asleep in another time zone. Collecting addresses, checking who can receive a payment and following up on failures can take longer than approving the work.
+
+Swiftlet lets the organizer describe both rewards in one message. The assistant prepares a review card. After the sender confirms, each recipient gets a separate, time-limited link. The organizer can see which payments arrived and reclaim an unused hold.
+
+| What the sender has | What Swiftlet does | What the recipient needs |
+|---|---|---|
+| A merchant invoice | Decodes the invoice for review and pays it through Fiber | A valid Fiber testnet invoice |
+| A saved contact | Routes to a Fiber public key by keysend or through the hub to a Pudge address | A reachable Fiber route or a valid CKB output |
+| Only a name | Reserves funds through a Fiber hold invoice and returns a shareable link | An exact-amount invoice or a suitable Pudge address at claim time |
+| An unclaimed link | Cancels the hold and checks that the sender’s payment has been released | No action |
+
+**Team Swiftlet** · [rikokurnia](https://github.com/rikokurnia) · [Show Me the Use Case — Fiber Network Product Hackathon](https://talk.nervos.org/t/show-me-the-use-case-fiber-network-product-hackathon-announcement/11371)
+
+## Judge walkthrough
+
+**Start with [Try the demo](https://swiftlet.vercel.app/app).** The shared vault supplies test CKB. No wallet connection or installation is required to send. The [verification guide](https://swiftlet.vercel.app/guide) shows current channel liquidity and the funding transaction.
+
+> Create a 100 CKB claim link for Alex and a 1 CKB link for Mei.
+
+| Step | Expected result |
+|---|---|
+| 1. Review the request | Two recipients, 101 CKB total and an expiry for each link. The sender can edit or cancel before any funds move. |
+| 2. Confirm and lock funds | Two independent holds appear in **Links**. A Fiber invoice marked `Received` means the funds are reserved. The recipient still needs to claim. |
+| 3. Open Alex’s link | Choose a Pudge receiving address or an exact 100 CKB Fiber testnet invoice. An on-chain payout can take several minutes. The minimum output depends on the receiving lock script. |
+| 4. Inspect Alex’s receipt | The proof panel checks the released preimage against the hold hash. An L1 receipt also links to the committed transaction in Explorer. |
+| 5. Refund Mei’s unused link | Return to **Links** in the original sender session and confirm the refund. The claim becomes `REFUNDED`. The underlying payment shows `Failed` because the invoice was cancelled. |
+
+**Keep active links private.** Anyone who obtains one can redeem it. For a read-only evaluation, the [recorded receipts](#payment-evidence) below require no vault funds or wallet.
+
+### Other ways to use Swiftlet
+
+- **Multilingual chat.** “Berapa saldo saya sekarang?” requests the current balance in Indonesian. A payment request with a missing amount prompts a follow-up before review.
+- **Chrome companion.** The [400 × 600 popup and side panel](extension/README.md) put Chat, Links and Activity beside a conversation. Contacts live in the composer. The two extension views share a session. The web dashboard has a separate history.
+- **Personal wallet.** The web app can display a public Pudge address in read-only mode or request a wallet signature for a personal on-chain transfer. The shared vault funds the Fiber demo independently.
+
+## Audience and market evidence
+
+The first users we want to reach are organizers who pay contributors repeatedly for translations, event work and community bounties. Their recurring job is to account for every reward, including the ones that never reach a recipient.
+
+[Dular’s field study](https://talk.nervos.org/t/dular-what-mobile-money-users-taught-us-building-on-fiber/10717) reported that 19 of 23 respondents would use its Fiber product again, while reliability ranked lowest at 3.39/5. That adjacent research informed two choices in Swiftlet. A recipient can defer choosing a payout route, and a sender can distinguish a reservation from a completed payment.
+
+For a known recipient with a working invoice, a direct payment is simpler. A claim link earns its place when the organizer would otherwise keep a spreadsheet of missing addresses and chase each contributor before closing a payout round. The trade-off is that funds remain reserved until claim or refund.
+
+**Product hypothesis.** Organizers will repeat a payout round if links reduce address collection and follow-up without increasing failed claims. The field study concerns a different audience. Swiftlet still needs its own retention and willingness-to-pay data.
+
+## How Fiber works
+
+Fiber separates the moment an organizer commits funds from the moment a contributor comes online. A hold invoice keeps the payment pending until the bridge releases its preimage or cancels the invoice. The recipient can choose an on-chain payout without opening a Fiber channel.
+
+```mermaid
+sequenceDiagram
+    participant S as Sender
+    participant A as Swiftlet
+    participant F as Fiber sender and hub
+    participant R as Recipient
+    S->>A: Describe rewards
+    A-->>S: Review recipients, amounts and expiry
+    S->>A: Confirm
+    A->>F: Create and pay hold invoice
+    F-->>A: Received
+    A-->>S: Private claim link
+    alt Recipient redeems
+        S-->>R: Share link privately
+        R->>A: Provide invoice or Pudge address
+        A->>A: Reserve claim and verify payout
+        A->>F: Settle hold with preimage
+        A-->>R: Receipt and proof
+    else Sender cancels or hold expires
+        A->>F: Cancel unused invoice
+        F-->>A: Payment released
+    end
+```
+
+**Ordering matters.** For a direct Fiber-to-L1 send, the bridge requires Fiber success before broadcasting the CKB transaction. For an L1 claim, it waits for the recipient’s transaction to commit before settling the sender’s hold. For a Fiber claim, it checks the hub’s outgoing invoice payment first.
+
+## Payment evidence
+
+### Pudge receipts · 16 December 2026
+
+The two Swiftlet nodes supplied the payer and invoice endpoints. Both L1 test payouts returned to the sender’s funding address. These are controlled testnet runs. They demonstrate payment execution and provide no measure of customer adoption.
 
 | Pudge action | Block | Outputs |
 |---|---:|---|
@@ -34,8 +125,63 @@ Both holds reached Received in one batch. The L1 hold stayed Received while the 
 | L1 | `0xf1346048d0069bf30d335ac4b8402830ec7a3d077b9053d23803f6febc66a873` | `0xb2e640bd0904772ba19b6226b0a7504ff79cb13144bde687e1e20b08fd9dba6e` |
 | Fiber | `0x7b937e6cebd38d28499ae3ba74cc600ccc3be52261e8a30e3d995e4a212b562c` | `0x3317e5d78a78ce8bbd7f27a320b35fb109161c05cf4b51f9998bf95a66b5ca59` |
 
-## Runtime
+A matching preimage proves that the released secret corresponds to the hold hash. The payout needs separate evidence. The [read-only verifier](ops/verify.mjs) checks both hash pairs, then checks the four transactions against Pudge and compares the live channel funding hash with the recorded one.
 
-The Next.js server uses GEMINI_API_KEY, FIBER_VPS_URL and FIBER_VPS_SECRET. The bridge authenticates server requests, records state in SQLite, encrypts preimages, and signs Pudge transfers on the VPS. Claims reserve a single payout before dispatch. Direct L1 sends require Fiber success first. L1 claims require a committed transaction before invoice settlement. A pending transaction can resume from its saved signed bytes.
+## Technical architecture
 
-The Chrome popup and side panel share the extension session. The wallet picker opens in a web tab and returns a public testnet address after confirmation. The web wallet's chat also works without a connected wallet.
+| Component | Responsibility |
+|---|---|
+| [Web dashboard](app/app) and [extension](extension) | Next.js and React clients for chat, explicit review, contacts, links and receipts |
+| [Payment assistant](app/api/agent.ts) | Gemini interprets requests. The server resolves payment details and returns structured review items. |
+| [API boundary](app/api/bridge.ts) and [review checks](bridge/reviews.mjs) | Authenticate bridge requests, bind reviews to a session, validate destinations and routes, and reject expired or reused reviews |
+| [Fiber client](bridge/fiber.mjs), [direct sends](bridge/direct.mjs) and [holds](bridge/holds.mjs) | Operate a private sender node and hub, decode invoices and track payment outcomes |
+| [Claim execution](bridge/payout.mjs), [CKB signer](bridge/chain.mjs) and [recovery](bridge/recovery.mjs) | Reserve one payout per claim, persist transaction details and resume pending work |
+| [SQLite storage](bridge/db.mjs) | Store session records, encrypted preimages and payment state across restarts |
+
+### Trust model and MVP limits
+
+- **Pudge only.** Test CKB has no monetary value. The demo operator controls the nodes, vault, preimages and L1 signer. Users rely on that operator for availability and settlement.
+- **Shared capacity.** The vault applies a rolling 1,000 CKB limit across sessions. Outstanding holds count toward it. Reviews last 15 minutes, batches support up to 10 items and claim expiry is limited to 72 hours.
+- **Partial completion is possible.** The bridge processes batch items sequentially. After an interruption, check individual records in Links and Activity before retrying.
+- **Evidence scope.** The receipts above cover testnet execution. Browser tests also use isolated responses for repeatable UI checks. External wallet approvals, third-party channel reachability and production-scale reliability need separate validation.
+
+## Run locally
+
+The web and extension builds share the root dependencies. Use Node.js 24 LTS with npm. The hosted demo is the simplest way to evaluate payments without operating a bridge.
+
+```sh
+npm ci
+npm run dev
+```
+
+The development server defaults to `http://localhost:3000`. Rendering the interface locally does not provision a funded channel. Live payment features require these server-side settings.
+
+| Variable | Purpose |
+|---|---|
+| `GEMINI_API_KEY` | Authorizes the payment assistant |
+| `FIBER_VPS_URL` | Points the Next.js server to the private bridge |
+| `FIBER_VPS_SECRET` | Authenticates requests to that bridge |
+
+An independent deployment also needs two funded Fiber testnet nodes with a ready channel, persistent SQLite storage, bridge credentials and a funded Pudge signer. The [service setup](ops/setup.sh) describes the original host configuration and requires adaptation for another machine. Keep private keys and bridge credentials off the client.
+
+### Testing and verification
+
+```sh
+npm run typecheck
+npm --prefix extension test
+npm --prefix extension run build
+npm run build
+node ops/verify.mjs
+```
+
+The extension build produces the unpacked Chrome package. The web build stages the existing extension ZIP for download. The final check reads public network state and makes no payment. [Receipt tests](ops/proofs.mjs) and [claim-page tests](ops/claims.mjs) use intercepted API responses in Chrome to exercise UI behavior independently of channel liquidity.
+
+## Go-to-market and roadmap
+
+| Stage | Proposed action | Decision metric |
+|---|---|---|
+| Recruit organizers | Run a four-week pilot with five CKB communities that already distribute recurring rewards. Record each organizer’s existing payout time and follow-up count. | At least three organizers complete a second round within 30 days. |
+| Improve first claims | Share private reward links through existing community conversations. Compare time to claim, expiry and support requests by payout route. | Aim for 80% of issued links claimed within 24 hours. Investigate every unresolved payout. |
+| Test paid team tools | Offer a reconciliation export and shared approval workflow to repeat organizers. Compare a monthly team plan with the cost of manual follow-up. | Seek two paid pilot commitments before expanding beyond the initial communities. |
+
+These are proposed targets. The next engineering priorities are per-recipient retry visibility, liquidity alerts and independent-node testing. A mainnet pilot would require a custody review, stronger authorization, security testing and a recovery plan for interrupted payouts.
